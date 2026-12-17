@@ -6,7 +6,7 @@
 <title>节拍练习室 · FL Studio 30 天编曲入门计划</title>
 <meta name="theme-color" content="#090b10">
 <meta name="description" content="中文 FL Studio 自学课。每天三个实操任务，两节 B 站参考教程，从第一个鼓点到第一首原创小样。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121b31'/%3E%3Cpath d='M6 13v6m5-11v16m5-19v22m5-17v12m5-9v6' stroke='%235c9cff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20width%3D%2244%22%20height%3D%2244%22%20aria-hidden%3D%22true%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22ice%22%20x2%3D%22.68%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f2f6ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2393b5ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%229%22%20fill%3D%22url(%23ice)%22%2F%3E%0A%3Cg%20fill%3D%22%23091126%22%3E%0A%3Cpath%20d%3D%22M5%207h10v3H8.5v2.5h5.7v2.9H8.5V18H15v3H5z%22%2F%3E%0A%3Cpath%20d%3D%22M27%207v3h-6a1.25%201.25%200%200%200%200%202.5h2.3a4.25%204.25%200%200%201%200%208.5h-6.5v-3h6.1a1.25%201.25%200%200%200%200-2.5h-2.3a4.25%204.25%200%200%201%200-8.5z%22%2F%3E%0A%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M29%207h5.8a4.65%204.65%200%200%201%202.4%208.65L40%2021h-3.9l-2.4-4.8h-1.2V21H29zm3.5%203v3.3h2a1.65%201.65%200%200%200%200-3.3z%22%2F%3E%0A%3Cpath%20d%3D%22M5%2023h3.5v8.6a2.15%202.15%200%200%200%204.3%200V23h3.5v8.6a5.65%205.65%200%200%201-11.3%200zM28.5%2023v3.2h-3.8a3.8%203.8%200%200%200%200%207.6h3.8V37h-3.8a7%207%200%200%201%200-14z%22%2F%3E%0A%3Cpath%20class%3D%22meter%22%20d%3D%22M30%2029h2.4v8H30zM33.6%2023H36v14h-2.4zM37.2%2026h2.4v11h-2.4z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>/* Beat 30 · First Light */
 :root {
  color-scheme: dark;
@@ -43,7 +43,9 @@ b[data-ico] { display: contents }
 header { position: sticky; top: 0; z-index: 5; background: #090b10e8; backdrop-filter: blur(20px); border-bottom: 1px solid #ffffff14 }
 .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr }
 .brand { justify-self: start; font-size: 1.11rem; font-weight: 700; white-space: nowrap; letter-spacing: .005em }
-.brand svg { color: #a6bfff; width: 32px; height: 28px }
+.brand svg { width: 39px; height: 39px; transition: transform .24s var(--ease) }
+.brand:hover svg { transform: rotate(-5deg) }
+.meter { transform-box: fill-box; transform-origin: center bottom }
 nav { align-self: center; gap: 4px; margin: 0; border: 1px solid #ffffff14; border-radius: 100px; padding: 4px; background: #ffffff04 }
 nav a { color: #a9b3c5; font-size: .875rem; font-weight: 600; min-height: 34px; border-radius: 99px; padding: 0 16px; white-space: nowrap }
 nav a:hover, nav a.active { color: white; background: #ffffff12 }
@@ -54,8 +56,8 @@ nav a:hover, nav a.active { color: white; background: #ffffff12 }
 .utils .ico { width: 17px; height: 17px }
 .hero { isolation: isolate; overflow: hidden; position: relative; background: radial-gradient(ellipse at 77% 43%, #172b61 0, #101b37 29%, #0b101d 54%, #090b10 80%); border-bottom: 1px solid #ffffff16 }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); align-items: center; gap: 22px; min-height: 485px; padding-block: 48px 54px }
-.heroText { position: relative; z-index: 1 }
+.stage { display: grid; grid-template-rows: auto auto; align-content: center; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); align-items: center; gap: 22px; min-height: 485px; padding-block: 42px 46px }
+.heroText { align-self: end; position: relative; z-index: 1 }
 .eyebrow { display: flex; align-items: center; gap: 12px; color: #bfcae1; font-size: .84rem; margin-bottom: 19px }
 .eyebrow span { font: 600 .84rem var(--mono); color: #a6bcff; letter-spacing: .12em }
 .eyebrow em { height: 11px; width: 1px; background: #586383 }
@@ -76,7 +78,7 @@ h1 { font-size: clamp(2rem, 5.05vw, 4.5rem); font-weight: 760; letter-spacing: -
 #listen:hover { background: #273651 }
 #listen .ico, #start .ico { width: 16px; height: 16px }
 #start .ico { margin-left: 2px }
-.album { position: relative; display: grid; justify-items: start; padding: 14px 8% 14px 2%; perspective: 950px }
+.album { grid-area: 1 / 2 / 3 / 3; position: relative; display: grid; justify-items: start; padding: 14px 8% 14px 2%; perspective: 950px }
 .record { width: 72%; aspect-ratio: 1; transform-style: preserve-3d; position: relative; transform: rotateX(var(--rx, 5deg)) rotateY(var(--ry, -10deg)) rotateZ(-7deg); text-align: left; isolation: isolate; transition: transform .42s var(--ease); border-radius: 4px }
 .record:hover { transform: translateY(-3px) rotateX(var(--rx, 5deg)) rotateY(var(--ry, -10deg)) rotateZ(-7deg) }
 .record:enabled:active { transform: scale(.98) rotateZ(-7deg) }
@@ -108,9 +110,13 @@ h1 { font-size: clamp(2rem, 5.05vw, 4.5rem); font-weight: 760; letter-spacing: -
 .coursehead { grid-column: 1/-1; border-bottom: 1px solid var(--line); padding-bottom: 20px; align-items: end }
 .coursehead h2 { font-size: clamp(1.55rem, 3.3vw, 2.35rem); letter-spacing: -.045em }
 .coursehead p { color: var(--muted); font-size: .88rem; margin-top: 5px }
-.total { flex: 0 0 min(228px, 33%); color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums }
+.total { min-height: 44px; flex: 0 0 min(228px, 33%); color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums }
 .total strong { font-weight: 600; color: #d9e2f6 }
-.total .spread { margin-bottom: 8px }
+.total .spread { margin-bottom: 8px; gap: 6px }
+.total .ico { width: 16px; transition: transform .18s var(--ease) }
+.total:hover .ico { transform: translateY(2px) }
+.total:hover .track i:not(.done) { background: #526991 }
+.total #percent { margin-left: auto }
 .track { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px }
 .track i { height: 4px; border-radius: 2px; background: #2d374c; transition: background-color .18s }
 .track i.done { background: #9fbcff }
@@ -146,7 +152,7 @@ details[open] .week { color: var(--accent) }
 .block { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 19px }
 .heading { font-size: 1.09rem; font-weight: 650; gap: 8px }
 .heading .ico { color: var(--accent) }
-.block .spread span, .task time { color: var(--muted); font-size: .81rem }
+.block .spread span, .time-start { color: var(--muted); font-size: .81rem }
 .task { display: flex; align-items: flex-start; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line) }
 .task:last-child { border: 0 }
 .task label { font-weight: 600; cursor: pointer; min-height: 24px; display: flex; align-items: center }
@@ -156,7 +162,7 @@ details[open] .week { color: var(--accent) }
 .task input:checked::after { display: block; content: ""; width: 10px; height: 5px; border: solid #121d36; border-width: 0 0 2px 2px; transform: rotate(-45deg); margin: 4px auto }
 .task>div { flex: 1; min-width: 0 }
 .task input:checked+div label { color: #adcbff }
-.task time { white-space: nowrap }
+.time-start { white-space: nowrap }
 .task p, dialog p, .extra p, .tip p { line-height: 1.85; color: #bcc7d9; margin-top: 5px; overflow-wrap: anywhere }
 .links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 9px }
 .links a, .links button, dialog a, .link { font-size: .89rem; font-weight: 600; color: #a6c1ff; text-underline-offset: 4px }
@@ -275,14 +281,14 @@ dialog h3 { margin-top: 17px; font-size: 1.03rem }
  .hero p { margin-top: 14px; font-size: .93rem; max-width: 21em }
  .herorow { margin-top: 18px; gap: 9px }
  .herorow button { min-height: 43px; font-size: .87rem; padding-inline: 13px }
- .album { width: min(86%, 390px); margin: 0 auto; padding: 10px 5% 7px 0 }
+ .album { grid-area: 2 / 1; width: min(86%, 390px); margin: 0 auto; padding: 10px 5% 7px 0 }
  .record { width: 72% }
  .trackName { font-size: clamp(1.6rem, 7vw, 2.45rem) }
  .player { grid-template-columns: 1fr 38px; gap: 4px 10px }
  .parts { grid-row: 2; grid-column: 1/-1; gap: 4px }
  .parts button { font-size: .75rem; min-height: 36px }
  #study { margin-top: 23px }
- .total { flex-basis: 110px; font-size: .72rem }
+ .total { flex-basis: 124px; font-size: .72rem }
  .total .spread { gap: 4px }
  .track { gap: 1px }
  .track i { height: 3px }
@@ -293,7 +299,7 @@ dialog h3 { margin-top: 17px; font-size: 1.03rem }
  .tag::after { margin-left: 8px }
  .block { margin-top: 19px; padding-top: 14px }
  .heading { font-size: .98rem }
- .block .spread span, .task time { font-size: .75rem }
+ .block .spread span, .time-start { font-size: .75rem }
  .task { gap: 10px }
  .task p { font-size: .93rem }
  .videos { grid-template-columns: 1fr }
@@ -317,11 +323,145 @@ dialog h3 { margin-top: 17px; font-size: 1.03rem }
  .coursehead p { max-width: 11em }
  .task .spread { align-items: flex-start }
 }
+/* Playable keys */
+.instrument {
+ display: flex;
+ gap: 13px;
+ width: min(100%, 376px);
+ align-items: center;
+ align-self: start;
+}
+.keyboard {
+ position: relative;
+ display: grid;
+ grid-template-columns: repeat(8,1fr);
+ gap: 2px;
+ padding: 0;
+ border-radius: 5px;
+ flex: 1;
+ touch-action: none;
+ user-select: none;
+ box-shadow: 0 3px 14px #0005;
+}
+.keyboard button {
+ display: flex;
+ align-items: flex-end;
+ justify-content: center;
+ padding: 0 0 6px;
+ height: 62px;
+ background: linear-gradient(#9fb1d2, #d6e1f6 54%, #ecf2ff);
+ color: #435273;
+ border-radius: 4px;
+ box-shadow: inset 0 -3px #8f9eba;
+ font: 600 11px var(--mono);
+ transition: transform .085s, background-color .085s;
+}
+.keyboard .black {
+ position: absolute;
+ z-index: 1;
+ top: 0;
+ width: 7.4%;
+ height: 58%;
+ translate: -50% 0;
+ border-radius: 0 0 4px 4px;
+ background: linear-gradient(#080c15,#202a3e);
+ box-shadow: inset 0 -4px #0b1223, 0 2px 4px #07101f88;
+}
+.keyboard button:focus-visible { z-index: 2; outline-offset: 0; outline-color: #3661ce }
+@media (hover:hover) {
+ .keyboard button:hover { background: #abc8ff }
+ .keyboard .black:hover { background: #405072 }
+}
+.keyboard button.struck, .keyboard button:enabled:active {
+ transform: translateY(2px);
+ color: #10182b;
+ background: linear-gradient(#618af5,#88b0ff);
+ box-shadow: inset 0 -2px #3f65d4, 0 0 15px #618af558;
+}
+.key-controls { text-align: center; min-width: 87px; display: grid; gap: 5px }
+#pitch { font: 600 .8rem/1.5 var(--mono); color: #d6e3ff }
+#chord { border: 1px solid #3c4b67; border-radius: 7px; padding: 6px; font-size: .78rem; color: #c6d5ed }
+#chord:hover, #tap:hover { background: #263249 }
+#chord[aria-pressed=true], .note-search [aria-pressed=true] { color: #0b1222; background: #b8cdff }
+#calendar { width: min(432px,94%) }
+#calendar h2 { font-size: 1.25rem }
+.calendar-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 7px; margin-top: 20px }
+.calendar-grid button { min-height: 43px; border-radius: 8px; border: 1px solid #293348; background: #182031; font: 500 .92rem var(--mono) }
+.calendar-grid button.done { background: #a8bfff; color: #121828 }
+.calendar-grid button.partial { box-shadow: inset 0 -3px #80a0f2 }
+.calendar-grid button[aria-current], .calendar-grid button:hover { border-color: #bcd0ff; color: #fff; background: #304776 }
+#day-info { margin-top: 15px; min-height: 2.9em; font-size: .88rem }
+.time-start { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid #35405a; border-radius: 20px; white-space: nowrap }
+.time-start:hover { color: white; background: #21304e }
+.time-start .ico { width: 14px; height: 14px }
+.timer {
+ position: fixed;
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ z-index: 6;
+ left: 50%;
+ bottom: max(14px,env(safe-area-inset-bottom));
+ transform: translateX(-50%);
+ width: min(460px,95%);
+ padding: 9px 12px 9px 16px;
+ border: 1px solid #516792;
+ border-radius: 15px;
+ background: #17223af5;
+ backdrop-filter: blur(12px);
+ box-shadow: 0 9px 34px #02040899;
+}
+.timer-label { flex: 1; min-width: 0; margin-right: 5px }
+.timer-label small { font-size: .72rem; color: #b1c9ff }
+.timer-label strong { display: block; font-size: .89rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.timer time { font: 600 1.14rem var(--mono); margin-right: 6px }
+.timer button { width: 34px; height: 38px; border-radius: 8px }
+.timer button:hover { background: #ffffff18 }
+body:has(.timer:not([hidden])) { padding-bottom: 84px }
+body:has(.timer:not([hidden])) #toast { bottom: 94px }
+.mute { text-align: left; padding: 9px 0; font-weight: 600; font-size: .89rem; white-space: nowrap }
+.mute::before { content: ""; display: inline-block; vertical-align: middle; width: 6px; height: 6px; border-radius: 50%; margin-right: 7px; background: #a9c6ff; box-shadow: 0 0 8px #739aff66 }
+.mute[aria-pressed=true] { text-decoration: line-through; color: #99a5be }
+.mute[aria-pressed=true]::before { background: #535d76; box-shadow: none }
+#tap { min-width: 102px; font-variant-numeric: tabular-nums }
+.note-search { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 }
+.note-search input { flex: 1; min-width: 150px; border: 1px solid #344157; background: #111723; padding: 10px 15px; border-radius: 9px }
+.note-search span { color: var(--muted); font-size: .85rem }
+@media (max-width: 810px) {
+ .instrument { gap: 9px }
+ .key-controls { min-width: 78px }
+ .keyboard button { height: 57px }
+ .keyboard .black { height: 57% }
+ .heroText h1 { font-size: clamp(2.15rem,5.05vw,3rem) }
+ .herorow button { padding-inline: 12px }
+ .herorow { gap: 9px }
+}
+@media (max-width: 620px) {
+ .instrument { order: 3; margin-inline: auto }
+ .heroText h1 { font-size: clamp(2.24rem, 9.85vw, 3.65rem) }
+ .brand svg { width: 34px; height: 34px }
+ .mute { grid-column: 1/-1; justify-self: start; padding: 5px 0 }
+ .timer { padding-inline: 10px; gap: 1px }
+ .timer time { font-size: .98rem }
+ .console .actions:first-child { gap: 10px }
+ .console .tempo { order: 3; flex: 1 0 100% }
+ .tempo input[type=range] { flex: 1; max-width: none; width: auto }
+ .note-search span { width: 100% }
+}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#plan"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M3 21 8 11M10 26 20 5M19 26 29 5M28 21 33 11" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>节拍练习室</a>
+<a class="brand" href="#plan" aria-label="ESRUC 节拍练习室"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+<defs><linearGradient id="ice" x2=".68" y2="1"><stop stop-color="#f2f6ff"/><stop offset="1" stop-color="#93b5ff"/></linearGradient></defs>
+<rect width="44" height="44" rx="9" fill="url(#ice)"/>
+<g fill="#091126">
+<path d="M5 7h10v3H8.5v2.5h5.7v2.9H8.5V18H15v3H5z"/>
+<path d="M27 7v3h-6a1.25 1.25 0 0 0 0 2.5h2.3a4.25 4.25 0 0 1 0 8.5h-6.5v-3h6.1a1.25 1.25 0 0 0 0-2.5h-2.3a4.25 4.25 0 0 1 0-8.5z"/>
+<path fill-rule="evenodd" d="M29 7h5.8a4.65 4.65 0 0 1 2.4 8.65L40 21h-3.9l-2.4-4.8h-1.2V21H29zm3.5 3v3.3h2a1.65 1.65 0 0 0 0-3.3z"/>
+<path d="M5 23h3.5v8.6a2.15 2.15 0 0 0 4.3 0V23h3.5v8.6a5.65 5.65 0 0 1-11.3 0zM28.5 23v3.2h-3.8a3.8 3.8 0 0 0 0 7.6h3.8V37h-3.8a7 7 0 0 1 0-14z"/>
+<path class="meter" d="M30 29h2.4v8H30zM33.6 23H36v14h-2.4zM37.2 26h2.4v11h-2.4z"/>
+</g></svg>节拍练习室</a>
 <nav><a href="#plan" data-page="plan">学习计划</a><a href="#lab" data-page="lab">节拍练习</a><a href="#notes" data-page="notes">我的笔记</a></nav>
 <div class="utils"><button id="download" title="下载离线版" aria-label="下载离线版"><b data-ico="download"></b><span>下载离线版</span></button><button class="help" data-help aria-label="学习指南" title="学习指南"><b data-ico="help"></b></button></div>
 </div></header>
@@ -336,6 +476,11 @@ dialog h3 { margin-top: 17px; font-size: 1.03rem }
 <p>每天练习 45–60 分钟，从第一个鼓点到一首完整的 Demo。</p>
 <div class="herorow"><button id="start" class="primary"></button><button id="listen" class="outline"><b data-ico="play"></b>试听示范曲</button></div>
 </div>
+<section class="instrument" aria-label="迷你钢琴">
+<div class="keyboard" aria-label="从 C 到高音 C"></div>
+<div class="key-controls"><output id="pitch" aria-live="off">试弹琴键</output>
+<button id="chord" aria-pressed="false" title="切换单音和大三和弦">大三和弦</button></div>
+</section>
 <div class="album">
 <button class="record" aria-label="播放示范曲 First Light">
 <span class="disc"><i></i></span>
@@ -354,15 +499,26 @@ dialog h3 { margin-top: 17px; font-size: 1.03rem }
 </div></div>
 <div class="layout wrap" id="study">
 <div class="coursehead spread"><div><h2>30 天学习路线</h2><p>实操练习和 B 站配套教程</p></div>
-<div class="total"><div class="spread"><strong id="rate"></strong><span id="percent"></span></div><div class="track" id="progress" aria-hidden="true"></div></div></div>
+<button class="total" id="choose" aria-haspopup="dialog" title="打开 30 天选课表"><span class="spread"><strong id="rate"></strong><span id="percent"></span><b data-ico="down"></b></span><span class="track" id="progress" aria-hidden="true"></span></button></div>
 <aside id="menu"></aside><article id="lesson"></article></div>
 </section>
 <section id="lab" class="wrap extra" hidden></section>
 <section id="notes" class="wrap extra" hidden></section>
 <footer class="wrap"><span>节拍练习室 · BEAT 30</span><button data-help>使用说明与进度备份</button></footer>
 </main>
+<dialog id="calendar" aria-labelledby="calendar-title">
+<div class="spread"><h2 id="calendar-title">跳到第几天？</h2><button class="icon" aria-label="关闭选课表"><b data-ico="x"></b></button></div>
+<div class="calendar-grid"></div><p id="day-info"></p></dialog>
+<aside class="timer" hidden aria-label="练习计时器">
+<div class="timer-label"><small></small><strong></strong></div>
+<time></time>
+<button id="hold" aria-label="暂停计时"></button>
+<button id="restart" aria-label="重新计时"><b data-ico="reset"></b></button>
+<button id="cancel" aria-label="关闭计时器"><b data-ico="x"></b></button>
+</aside>
 <dialog id="dialog"><div class="spread"><h2>学习指南</h2><button class="icon" id="close" aria-label="关闭"><b data-ico="x"></b></button></div>
-<h3>每天怎么学？</h3><p>用电脑操作 FL Studio 桌面版，手机也能查步骤。每天实操约 45–60 分钟，视频选看，不计入时长。点击任务旁的方框打勾，完成三项就记为一天。快捷键按 Windows 标注，也可点顶部同名面板按钮。</p>
+<h3>每天怎么学？</h3><p>用电脑操作 FL Studio 桌面版，手机也能查步骤。每天实操约 45–60 分钟，视频选看。点练习旁的时长开始倒计时，换到另一项计时会重新开始。完成后勾选任务，三项都勾上就记为一天。点击学习进度可跳到任意一天。</p>
+<h3>怎么跟着示范曲弹？</h3><p>点唱片播放，试着每两秒换一个音，依次弹 C、G、A、F。电脑键盘的 A S D F G H J K 对应八个白键，W E T Y U 对应五个黑键。点「大三和弦」可以比较同一个音单独弹、配上另外两个音时的听感。</p>
 <h3>试用版怎么接着做？</h3><p>试用版可保存 FLP、导出音频，但关闭后无法重开 FLP。每次退出前截图并导出 WAV。短练习次日照图重做。长工程把鼓、和弦、贝斯、旋律分别独听，从同一位置导出等长 WAV。次日新建同速度工程，把 WAV 从文件夹拖进播放列表，在不同行左对齐。要改音符时只需重画对应声部。</p>
 <p><a href="https://www.image-line.com/fl-studio/download" target="_blank" rel="noopener">软件下载与试用说明</a>　<a href="https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/basics_shortcuts.htm" target="_blank" rel="noopener">快捷键手册</a>　<a href="https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/fformats_save_export.htm" target="_blank" rel="noopener">音频导出手册</a></p>
 <h3>进度保存在当前浏览器</h3><p>无需登录。换设备、切换在线与离线版或清理浏览器前请先备份。恢复会替换本机的进度、笔记和节拍。离线版请下载到电脑并用浏览器打开，外部视频与软件仍需联网。</p>
@@ -529,6 +685,7 @@ const lessons=[
 const offlineHTML='<!doctype html>\n'+document.documentElement.outerHTML;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const paths={
+reset:'M3 12a9 9 0 1 0 3-6.7L3 8m0-6v6h6',
 book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
 note:'M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M10 11l9-9 3 3-9 9-4 1z',
 keys:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M7 4v9h2V4M8 13v7M15 4v9h2V4M16 13v7',
@@ -598,7 +755,7 @@ function lesson(){
  <div class="row"><button class="icon" title="上一天" aria-label="上一天" data-day="${n-1}" ${n?'':'disabled'}>${icon('prev')}</button><button class="icon" title="下一天" aria-label="下一天" data-day="${n+1}" ${n===29?'disabled':''}>${icon('next')}</button></div></div>
  <h2 class="title">${l[0]}</h2><p class="lead">${l[1]}</p>
  <div class="block"><div class="spread"><h3 class="heading">${icon('tasks')} 今日练习</h3><span id="count"></span></div>
- ${steps.map((t,i)=>{const [head,desc]=t.split('|');return `<div class="task"><input id="t${i}" type="checkbox" ${s.checks[n]&(1<<i)?'checked':''}><div><div class="spread"><label for="t${i}">${head.slice(3)}</label><time>${parseInt(head)} 分钟</time></div><p>${desc}</p>${!n&&!i?'<div class="links"><a target="_blank" rel="noopener" href="https://www.image-line.com/fl-studio/download">官网下载 FL Studio</a><button data-help>试用版续练指南</button></div>':i===1&&n<7?'<div class="links"><a href="#lab">打开节拍练习</a></div>':''}</div></div>`}).join('')}</div>
+ ${steps.map((t,i)=>{const [head,desc]=t.split('|');return `<div class="task"><input id="t${i}" type="checkbox" ${s.checks[n]&(1<<i)?'checked':''}><div><div class="spread"><label for="t${i}">${head.slice(3)}</label><button class="time-start" data-task="${i}" aria-label="计时 ${parseInt(head)} 分钟，${head.slice(3)}" title="开始练习计时">${icon('clock')}${parseInt(head)} 分钟</button></div><p>${desc}</p>${!n&&!i?'<div class="links"><a target="_blank" rel="noopener" href="https://www.image-line.com/fl-studio/download">官网下载 FL Studio</a><button data-help>试用版续练指南</button></div>':i===1&&n<7?'<div class="links"><a href="#lab">打开节拍练习</a></div>':''}</div></div>`}).join('')}</div>
  <div class="block"><div class="spread"><h3 class="heading">${icon('video')} B 站配套教程</h3><span>选看 · 不计入练习时长</span></div><div class="videos">${video(l[2])+video(l[3])}</div></div>
  <div class="tip"><strong class="row">${icon('check')} 今日验收</strong><p>${l[7]}</p><span class="small">${l[8]}</span></div>
  <div class="notearea"><div class="spread"><label class="heading" for="note">${icon('note')}练习笔记</label><span class="small" id="saved">本机自动保存</span></div><textarea maxlength="8000" id="note" placeholder="记下今天的发现、音色名称或想再试一次的地方…"></textarea></div>
@@ -649,7 +806,8 @@ $('#start').onclick=()=>{pausePreview();if(s.checks[s.day]===7&&s.checks.some(v=
 function notes(){
  $('#notes').innerHTML='<div class="spread"><h1>我的笔记</h1><button class="outline" id="export">'+icon('download')+'导出学习记录</button></div><p>已完成 '+s.checks.filter(x=>x===7).length+' 天，写下 '+s.notes.filter(x=>x.trim()).length+' 篇笔记。进度和笔记保存在这台设备的浏览器中。</p><div class="actions"><button class="primary" data-day="'+s.day+'">回到第 '+(s.day+1)+' 天</button><button class="link" data-help>如何恢复备份？</button></div>';
  $('#export').onclick=backup;
- let count=0;s.notes.forEach((v,i)=>{if(!v.trim()&&!s.checks[i])return;count++;const item=document.createElement('div');item.className='memo';item.innerHTML='<div class="spread"><h3>Day '+pad(i+1)+'　'+lessons[i][0]+'</h3><button class="link" data-day="'+i+'">查看当天</button></div><small>'+(s.checks[i]===7?'已完成':'练习中')+'</small><p></p>';item.querySelector('p').textContent=v||'尚未记录笔记';$('#notes').append(item)});
+ let count=0;s.notes.forEach((v,i)=>{if(!v.trim()&&!s.checks[i])return;count++;const item=document.createElement('div');item.className='memo';if(v.trim())item.dataset.written='1';item.innerHTML='<div class="spread"><h3>Day '+pad(i+1)+'　'+lessons[i][0]+'</h3><button class="link" data-day="'+i+'">查看当天</button></div><small>'+(s.checks[i]===7?'已完成':'练习中')+'</small><p></p>';item.querySelector('p').textContent=v||'尚未记录笔记';$('#notes').append(item)});
+ if(count)setupNoteSearch();
  if(!count)$('#notes').insertAdjacentHTML('beforeend','<div class="empty">'+icon('note')+'<h3>在第一课记下你的鼓点</h3><p>每节课下方都可以写笔记。勾选练习或写下第一句话后，当天的记录会出现在这里。</p></div>')
 }
 
@@ -683,24 +841,31 @@ function play(){
  $('#play').textContent='停止';
  let when=audio.currentTime+.04,queue=[];
  const schedule=()=>{if(when<audio.currentTime-.06)when=audio.currentTime+.02;while(when<audio.currentTime+.09){
- s.grid.forEach((line,i)=>{if(line[beat]==='1')sound(i,when)});
+ s.grid.forEach((line,i)=>{if(!mutedRows.has(i)&&line[beat]==='1')sound(i,when)});
  queue.push([when,beat]);beat=(beat+1)%16;when+=15/s.bpm
  }};
  const animate=()=>{while(queue.length&&queue[0][0]<=audio.currentTime){const j=queue.shift()[1];$$('.step').forEach(e=>e.classList.toggle('hit',+e.dataset.col===j))}pulse=requestAnimationFrame(animate)};
  schedule();playTimer=setInterval(schedule,24);animate()
 }
 function grid(){
- $('.drum').innerHTML='<b></b>'+Array.from({length:16},(_,i)=>'<span class="num '+(i%4?'':'beat')+'">'+(i+1)+'</span>').join('')+s.grid.map((r,i)=>'<b>'+drums[i]+'</b>'+Array.from(r,(v,j)=>'<button aria-label="'+drums[i]+' 第 '+(j+1)+' 格" aria-pressed="'+(v==='1')+'" class="step '+(Math.floor(j/4)%2?'alt ':'')+(v==='1'?'on':'')+'" data-row="'+i+'" data-col="'+j+'"></button>').join('')).join('');
- $$('.step').forEach(e=>e.onclick=()=>{const i=+e.dataset.row,j=+e.dataset.col,v=e.classList.toggle('on');e.setAttribute('aria-pressed',v);s.grid[i]=s.grid[i].slice(0,j)+(v?'1':'0')+s.grid[i].slice(j+1);if(v&&!playTimer&&audioReady()){pausePreview();sound(i,audio.currentTime)}save()})
+ $('.drum').innerHTML='<b></b>'+Array.from({length:16},(_,i)=>'<span class="num '+(i%4?'':'beat')+'">'+(i+1)+'</span>').join('')+s.grid.map((r,i)=>'<button class="mute" data-mute="'+i+'" aria-label="静音'+drums[i]+'" aria-pressed="'+mutedRows.has(i)+'">'+drums[i]+'</button>'+Array.from(r,(v,j)=>'<button aria-label="'+drums[i]+' 第 '+(j+1)+' 格" aria-pressed="'+(v==='1')+'" class="step '+(Math.floor(j/4)%2?'alt ':'')+(v==='1'?'on':'')+'" data-row="'+i+'" data-col="'+j+'"></button>').join('')).join('');
+ $$('.mute').forEach(button=>button.onclick=()=>{
+  const row=Number(button.dataset.mute);
+  if(mutedRows.has(row))mutedRows.delete(row);
+  else mutedRows.add(row);
+  button.setAttribute('aria-pressed',mutedRows.has(row));
+ });
+ $$('.step').forEach(e=>e.onclick=()=>{const i=+e.dataset.row,j=+e.dataset.col,v=e.classList.toggle('on');e.setAttribute('aria-pressed',v);s.grid[i]=s.grid[i].slice(0,j)+(v?'1':'0')+s.grid[i].slice(j+1);if(v&&!mutedRows.has(i)&&!playTimer&&audioReady()){pausePreview();sound(i,audio.currentTime)}save()})
 }
 function lab(){
- $('#lab').innerHTML=`<div class="spread"><h1>节拍练习</h1><button class="outline" data-day="${s.day}">回到第 ${s.day+1} 天</button></div><p>点亮格子写鼓点，再按播放。每 4 格是一拍，16 格循环一个小节。建议先调低耳机音量。</p>
- <div class="console"><div class="actions"><button class="primary" id="play">${icon('play')}播放</button><label class="tempo"><strong id="bpm">${s.bpm} BPM</strong><input type="range" min="60" max="180" value="${s.bpm}" aria-label="每分钟拍数"></label></div>
+ mutedRows.clear();
+ $('#lab').innerHTML=`<div class="spread"><h1>节拍练习</h1><button class="outline" data-day="${s.day}">回到第 ${s.day+1} 天</button></div><p>点亮格子写鼓点，再按播放。每 4 格是一拍，16 格循环一个小节。点击乐器名可以静音，再点一次恢复。</p>
+ <div class="console"><div class="actions"><button class="primary" id="play">${icon('play')}播放</button><label class="tempo"><strong id="bpm">${s.bpm} BPM</strong><input type="range" min="60" max="180" value="${s.bpm}" aria-label="每分钟拍数"></label><button class="outline" id="tap" title="跟着节拍连续点击，自动设置 BPM">敲击测速</button></div>
  <div class="drum"></div><div class="actions"><button class="outline" id="house">载入 House</button><button class="outline" id="half">半拍律动</button><button class="outline" id="clear">清空鼓点</button><button class="outline" disabled id="undo">撤销替换</button></div></div>
  <div class="labbox"><h3>试试第 3 天的反拍练习</h3><p>底鼓放在 1、5、9、13 格，拍手放在 5、13 格，踩镲放在 3、7、11、15 格。跟着数“一和二和三和四和”。把踩镲移到和底鼓相同的位置，听听律动有什么变化。</p><button class="link" data-day="2">查看第 3 天课程</button></div>`;
- grid();let last;
+ grid();setupTapTempo();let last;
  $('#play').onclick=play;$('.tempo input').oninput=e=>{s.bpm=+e.target.value;$('#bpm').textContent=s.bpm+' BPM';save()};
- function replace(rows){last=s.grid;s.grid=[...rows];grid();save();$('#undo').disabled=false}
+ function replace(rows){mutedRows.clear();last=s.grid;s.grid=[...rows];grid();save();$('#undo').disabled=false}
  $('#house').onclick=()=>replace(house);$('#half').onclick=()=>replace(['1000001000100000','0000000010000000','1010101010101010']);$('#clear').onclick=()=>replace(Array(3).fill('0000000000000000'));$('#undo').onclick=()=>{s.grid=last;grid();save();$('#undo').disabled=true}
 }
 function render(){
@@ -724,7 +889,6 @@ document.addEventListener('click',e=>{
  else window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();pausePreview()}});
-render();
 
 // The demo uses the same drums as the practice grid, with three additional layers.
 const sampleSeconds=32, segmentSeconds=8;
@@ -909,4 +1073,221 @@ $('.album').addEventListener('pointerleave',()=>{
  record.style.removeProperty('--rx');
  record.style.removeProperty('--ry');
 });
+
+// One octave for trying notes against First Light.
+const keybed = $('.keyboard');
+const chordSwitch = $('#chord');
+const noteNames = ['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B','C'];
+const shortcuts = 'awsedftgyhujk';
+const majorTriads = [
+ 'C E G', 'D♭ F A♭', 'D F♯ A', 'E♭ G B♭', 'E G♯ B', 'F A C', 'G♭ B♭ D♭',
+ 'G B D', 'A♭ C E♭', 'A C♯ E', 'B♭ D F', 'B D♯ F♯', 'C E G'
+];
+const heldPointers = new Map();
+const flashes = new Map();
+let whiteKeys = 0;
+let lastKey;
+
+function strike(key) {
+ if (!audioReady()) return;
+ lastKey = key;
+ const index = Number(key.dataset.index);
+ const chord = chordSwitch.getAttribute('aria-pressed') === 'true';
+ const notes = chord ? [0,4,7] : [0];
+ notes.forEach((offset,i) => {
+  tone(audio,audio.destination,{
+   midi:60+index+offset, time:audio.currentTime+i*.009,
+   duration:1.05, volume:chord ? .083 : .16, cutoff:3000, attack:.007
+  });
+ });
+ $('#pitch').textContent = chord ? majorTriads[index] : noteNames[index];
+ clearTimeout(flashes.get(key));
+ key.classList.add('struck');
+ flashes.set(key,setTimeout(()=>key.classList.remove('struck'),190));
+ if (!reduced.matches) {
+  $('.brand .meter').animate(
+   [{transform:'scaleY(.32)'},{transform:'scaleY(1)',offset:.25},{transform:'scaleY(.65)'},{transform:'scaleY(1)'}],
+   {duration:360,easing:'ease-out'}
+  );
+  field.animate([{opacity:1},{opacity:.28},{opacity:1}],{duration:390});
+ }
+}
+
+noteNames.forEach((name,index)=>{
+ const key = document.createElement('button');
+ const shortcut = shortcuts[index].toUpperCase();
+ const label = (index === 12 ? '高音 ' : '') + name;
+ key.dataset.index = index;
+ key.setAttribute('aria-label',label);
+ key.setAttribute('aria-keyshortcuts',shortcut);
+ key.title = label + ' · 键盘 ' + shortcut;
+ if (name.includes('♭')) {
+  key.className = 'black';
+  key.style.left = (whiteKeys*12.5)+'%';
+ } else {
+  key.textContent = name;
+  whiteKeys++;
+ }
+ key.onclick = event=>{ if (!event.detail) strike(key) };
+ keybed.append(key);
+});
+keybed.onpointerdown = event=>{
+ const key = event.target.closest('button');
+ if (!key || event.button !== 0) return;
+ heldPointers.set(event.pointerId,key);
+ keybed.setPointerCapture(event.pointerId);
+ strike(key);
+};
+keybed.onpointermove = event=>{
+ if (!heldPointers.has(event.pointerId)) return;
+ const key = document.elementFromPoint(event.clientX,event.clientY)?.closest('.keyboard button');
+ if (key && key !== heldPointers.get(event.pointerId)) {
+  heldPointers.set(event.pointerId,key);
+  strike(key);
+ }
+};
+keybed.onlostpointercapture = event=>heldPointers.delete(event.pointerId);
+chordSwitch.onclick = ()=>{
+ const enabled = chordSwitch.getAttribute('aria-pressed') !== 'true';
+ chordSwitch.setAttribute('aria-pressed',enabled);
+ strike(lastKey || keybed.firstElementChild);
+};
+document.addEventListener('keydown',event=>{
+ if (event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+     event.target.closest('input,textarea,dialog,[contenteditable]') || $('#plan').hidden) return;
+ const index = shortcuts.indexOf(event.key.toLowerCase());
+ if (index < 0 || keybed.getBoundingClientRect().bottom < $('header').offsetHeight) return;
+ strike(keybed.children[index]);
+});
+
+// The day picker always reflects the saved checklist, including partial days.
+const calendar = $('#calendar');
+$('#choose').onclick = ()=>{
+ const choices = lessons.map((lesson,day)=>{
+  const button = document.createElement('button');
+  const status = s.checks[day] === 7 ? '已完成' : s.checks[day] ? '练习中' : '未开始';
+  button.textContent = pad(day+1);
+  button.classList.toggle('done',s.checks[day] === 7);
+  button.classList.toggle('partial',s.checks[day] > 0 && s.checks[day] !== 7);
+  if (day === s.day) button.setAttribute('aria-current','step');
+  const description = '第 '+(day+1)+' 天 · '+lesson[0]+' · '+status;
+  button.setAttribute('aria-label',description);
+  button.onfocus = button.onpointerenter = ()=>$('#day-info').textContent=description;
+  button.onclick = ()=>{calendar.close();jump(day)};
+  return button;
+ });
+ $('.calendar-grid').replaceChildren(...choices);
+ calendar.showModal();
+ choices[s.day].focus();
+};
+$('#calendar .icon').onclick = ()=>calendar.close();
+
+// Anchor to wall time so background tab throttling cannot slow a practice session.
+const timerPanel = $('.timer');
+let session = null;
+let tick;
+function paintClock() {
+ const seconds = Math.ceil(session.remaining/1000);
+ $('.timer time').textContent = pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+}
+function updateClock() {
+ session.remaining = Math.max(0,session.end-Date.now());
+ paintClock();
+ if (!session.remaining) {
+  clearInterval(tick);
+  $('#hold').hidden = true;
+  $('.timer-label small').textContent = '第 '+(session.day+1)+' 天 · 时间到';
+  say('计时结束，练习完成后记得打勾');
+ }
+}
+function runClock() {
+ clearInterval(tick);
+ session.end = Date.now()+session.remaining;
+ $('#hold').hidden = false;
+ $('#hold').innerHTML = icon('pause');
+ $('#hold').setAttribute('aria-label','暂停计时');
+ $('.timer-label small').textContent = '第 '+(session.day+1)+' 天 · 练习中';
+ paintClock();
+ tick = setInterval(updateClock,250);
+}
+$('#hold').onclick = ()=>{
+ if (!session.end) return runClock();
+ clearInterval(tick);
+ updateClock();
+ session.end = 0;
+ if (!session.remaining) return;
+ $('#hold').innerHTML = icon('play');
+ $('#hold').setAttribute('aria-label','继续计时');
+ $('.timer-label small').textContent = '第 '+(session.day+1)+' 天 · 已暂停';
+};
+$('#restart').onclick = ()=>{session.remaining=session.duration;runClock()};
+$('#cancel').onclick = ()=>{
+ clearInterval(tick);
+ session = null;
+ timerPanel.hidden = true;
+};
+$('#lesson').addEventListener('click',event=>{
+ const button = event.target.closest('.time-start');
+ if (!button) return;
+ const task = Number(button.dataset.task);
+ if (session && session.remaining && session.day === s.day && session.task === task) {
+  $('#hold').focus({preventScroll:true});
+  return;
+ }
+ const head = lessons[s.day][task+4].split('|')[0];
+ const duration = parseInt(head)*60000;
+ session = {day:s.day,task,duration,remaining:duration};
+ $('.timer-label strong').textContent = head.slice(3);
+ timerPanel.hidden = false;
+ runClock();
+});
+
+const mutedRows = new Set();
+function setupTapTempo() {
+ const tap = $('#tap');
+ const slider = $('.tempo input');
+ let stamps = [], reset;
+ tap.onclick = ()=>{
+  const now = performance.now();
+  if (now-stamps.at(-1)>1500) stamps = [];
+  stamps.push(now);
+  if (stamps.length>6) stamps.shift();
+  if (stamps.length===1) tap.textContent='再敲一下';
+  else {
+   const bpm = Math.round(60000*(stamps.length-1)/(now-stamps[0]));
+   slider.value = Math.max(60,Math.min(180,bpm));
+   slider.dispatchEvent(new Event('input'));
+   tap.textContent = bpm<60 ? '最低 60' : bpm>180 ? '最高 180' : '敲击测速';
+  }
+  clearTimeout(reset);
+  reset = setTimeout(()=>tap.textContent='敲击测速',1500);
+ };
+}
+function setupNoteSearch() {
+ const entries = $$('.memo');
+ const form = document.createElement('div');
+ form.className = 'note-search';
+ form.innerHTML = '<input type="search" placeholder="搜索课程名或笔记内容" aria-label="搜索笔记"><button class="outline" aria-pressed="false">只看有笔记的课</button><span role="status"></span>';
+ const search = form.querySelector('input');
+ const filter = form.querySelector('button');
+ function refresh() {
+  const query = search.value.trim().toLowerCase();
+  let matches = 0;
+  entries.forEach(entry=>{
+   const text = entry.querySelector('h3').textContent+' '+entry.querySelector('p').textContent;
+   entry.hidden = !text.toLowerCase().includes(query) ||
+    (filter.getAttribute('aria-pressed')==='true' && !entry.dataset.written);
+   if (!entry.hidden) matches++;
+  });
+  form.querySelector('span').textContent = matches ? matches+' 条记录' : '没有匹配的记录';
+ }
+ filter.onclick = ()=>{
+  filter.setAttribute('aria-pressed',filter.getAttribute('aria-pressed')!=='true');
+  refresh();
+ };
+ search.oninput = refresh;
+ entries[0].before(form);
+ refresh();
+}
+render();
 </script></body></html>
