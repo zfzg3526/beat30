@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节拍练习室 · FL Studio 30 天编曲入门计划</title>
+<meta name="theme-color" content="#c3fb61">
+<meta name="description" content="中文 FL Studio 自学课。每天三个实操任务，两节 B 站参考教程，从第一个鼓点到第一首原创小样。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Cpath d='M6 13v6m5-11v16m5-19v22m5-17v12m5-9v6' stroke='%23baff51' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{--ink:#171915;--muted:#696d65;--line:#e5e6e1;--lime:#c0fb59;--wash:#edfacf;margin:0;background:#f6f7f4;color:var(--ink);font:16px/1.6 Arial,"PingFang SC","Microsoft YaHei",sans-serif}button,textarea,input{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{border:none;background:none;padding:0}a{color:inherit;text-decoration:none}button,a,.row,.spread,.actions,summary,.meta,.eyebrow,.herorow,.eyebrow span,.utils,.brand,nav,.bar,footer,.tag,.taskhead{display:inline-flex;align-items:center;gap:9px}button,a{justify-content:center}button:disabled{opacity:.33;cursor:default}a:hover,button:enabled:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #719143;outline-offset:2px}b[data-ico]{display:contents}svg.ico{width:20px;height:20px;flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3,strong{line-height:1.38}h2{font-size:1.24rem}h3{font-size:1.095rem}.wrap{width:min(1184px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar,footer,.spread{display:flex;justify-content:space-between}.bar{height:76px}.brand{font-size:1.34rem;font-weight:900;letter-spacing:-.7px;gap:11px}.logo{width:38px;height:38px;background:var(--ink);border-radius:11px;display:flex;gap:2.5px;align-items:center;justify-content:center;transform:rotate(-5deg)}.logo i{width:3px;border-radius:3px;background:var(--lime);height:10px}.logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:25px}.logo i:nth-child(4){height:16px}.logo i:last-child{height:7px}nav{height:100%;gap:38px}nav a{position:relative;height:100%;font-weight:500;color:#676a64;white-space:nowrap}nav a.active{font-weight:700;color:var(--ink)}nav a.active:after{content:"";position:absolute;bottom:0;height:4px;background:#a2e43a;border-radius:4px;left:4px;right:4px}.utils{gap:22px;font-size:.91rem}.help{background:#c7fb72;border:1.5px solid #22281e;border-radius:50%;width:38px;height:38px}.help .ico{width:22px;height:22px}
+main{padding-top:28px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(107deg,#c5fc66 0%,#bcf857 58%,#b6ef50 100%);min-height:296px;display:flex;align-items:center}.art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:53%;aspect-ratio:2;z-index:-1}.art svg,.art canvas{position:absolute;inset:0}.art canvas{width:66.5%;left:22%;top:-12.5%;filter:drop-shadow(10px 17px 10px #25351066);border-radius:50%}.heroText{padding:38px 4.3%;width:100%}.eyebrow{gap:13px;font-size:.88rem;font-weight:700}.eyebrow span{font-size:.8rem;background:#191c15;color:#fff;padding:4px 10px;border-radius:6px;letter-spacing:1px;gap:6px}.eyebrow svg{color:var(--lime);width:17px;height:17px}.eyebrow em{display:none}h1{font-size:clamp(2.2rem,4.25vw,3.45rem);font-weight:900;letter-spacing:-1.1px;margin:12px 0 4px;line-height:1.26;-webkit-text-stroke:.35px} .hero p{font-size:1.08rem;color:#354323}.herorow{display:flex;margin-top:28px;gap:28px}.primary,.outline{border-radius:10px;font-size:.96rem;min-height:44px;padding:10px 19px;font-weight:700;white-space:nowrap}.primary{background:var(--ink);color:white}.primary:enabled:hover{background:#33372e}.herorow button{min-height:49px;min-width:148px;font-size:1.02rem}.total{width:205px;font-size:.83rem}.total>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.track{height:7px;background:#17260026;border-radius:6px;overflow:hidden}.track i{height:100%;display:block;background:#161a10;transition:width .3s}.layout{display:grid;grid-template-columns:30% 1fr;align-items:start;gap:24px;margin-top:24px}.panel{border-radius:18px;background:white;border:1px solid var(--line);min-width:0;box-shadow:0 3px 6px #33360002}.menuhead{padding:23px 24px 20px}.menuhead span,.small{font-size:.86rem;color:var(--muted)}.menuhead h2{display:flex;align-items:center;gap:10px}details{border-top:1px solid var(--line)}summary{display:flex;padding:19px 22px;cursor:pointer;list-style:none;font-size:1rem;font-weight:bold;gap:10px}summary::-webkit-details-marker{display:none}summary .ico{margin-left:auto;width:17px;color:#63665f}details[open] summary .ico{transform:rotate(180deg)}.week{font-size:.79rem;padding:3px 8px;border-radius:6px;background:#f3f4ef;color:#5b5e58;white-space:nowrap}details[open] .week{background:var(--lime);color:#171915}.days{padding:0 12px 14px;display:grid;gap:3px}.day{text-align:left;display:flex;justify-content:flex-start;width:100%;padding:12px;gap:12px;font-size:.92rem;border-radius:10px;color:#575e54}.day small{white-space:nowrap;font-size:.78rem;font-weight:700;font-family:Arial;letter-spacing:.15px;color:#81867e}.day:hover,.icon:hover,.outline:hover{background:#f6f7f3}.day.active{color:#192114;background:#e9fac6;font-weight:700}.day.active small{color:#465a28}.day .status{display:flex;align-items:center;flex:none;margin-left:auto}.day .ico,.dot{margin-left:auto;width:17px;height:17px;flex:none}.dot{border:1.6px solid #d5d8d0;border-radius:50%}.done{color:#497619}.day span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+article{padding:28px 34px 32px}.meta{gap:15px;color:var(--muted);font-size:.9rem}.tag{font-size:.86rem;letter-spacing:1px;font-weight:800;color:#273216;background:var(--lime);padding:5px 11px;border-radius:6px}.row{gap:7px}.row .ico{width:17px;height:17px}.icon,.outline{border:1px solid #dfe1dc;background:white}.icon{border-radius:9px;width:34px;height:34px}.icon .ico{width:18px;height:18px}.title{font-size:clamp(1.6rem,2.6vw,2rem);letter-spacing:-.7px;margin:16px 0 5px;font-weight:800}.lead{color:#62675d;line-height:1.75}.videos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.video{display:flex;justify-content:flex-start;gap:12px;min-width:0;background:#fafaf9;border:1px solid #e8e9e5;border-radius:12px;padding:15px 14px}.video:hover{filter:none;background:#fff5f8;border-color:#f5d0da}.video .tv{display:grid;place-items:center;color:#f25e86;background:#ffe7ee;border-radius:10px;width:44px;height:44px;flex:none}.video .tv svg{width:26px;height:26px}.video strong{display:block;font-size:.96rem}.video small{color:#757873;font-size:.8rem;display:block;margin-top:3px}.video>.ico{margin-left:auto;color:#757975;width:16px}.block{border-top:1px solid var(--line);margin-top:25px;padding-top:23px}.heading{display:flex;align-items:center;gap:9px;font-size:1.14rem}.heading .ico{width:21px;height:21px}.block .spread span{color:var(--muted);font-size:.86rem}.task{display:flex;align-items:flex-start;gap:13px;padding:20px 0;border-bottom:1px dashed #e3e5df}.task:last-child{border:0}.task label{cursor:pointer;display:flex;align-items:center;font-weight:700}.task input{appearance:none;flex:none;width:21px;height:21px;background:white;border:1.6px solid #c2c6bc;border-radius:6px;margin:3px 0 0;cursor:pointer}.task input:checked{border-color:var(--ink);background:var(--ink)}.task input:checked:after{display:block;content:"";width:10px;height:5px;border:solid var(--lime);border-width:0 0 2px 2px;transform:rotate(-45deg);margin:5px auto}.task>div{flex:1}.task input:checked+div label{color:#5c7824}.task p,dialog p,.extra p,.tip p{line-height:1.85;color:#52584e;margin-top:6px;font-size:1rem}.task time{color:var(--muted);font-size:.83rem;white-space:nowrap}.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}.links a,.links button,dialog a,.link{font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9d651;text-decoration-thickness:2px}.tip{border-radius:12px;padding:18px 20px;background:#f4fae9}.tip p{font-size:.95rem}.tip .small{display:block;margin-top:8px}.notearea{margin-top:22px}.notearea textarea{resize:vertical;min-height:105px;width:100%;border-radius:10px;border:1px solid #dbded7;padding:13px 16px;margin:13px 0 18px;background:#fcfcfa}footer{padding:26px 0 36px;color:#70736d;font-size:.86rem}.extra{padding:36px}.extra h1{font-size:2rem;letter-spacing:-1px;margin:0 0 8px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.actions .outline{font-weight:500}.memo{border-top:1px solid var(--line);padding:20px 0;margin-top:16px}.memo p{white-space:pre-wrap;overflow-wrap:anywhere}.memo h3{font-size:1rem}.empty{margin:28px 0 0;padding:30px 20px;background:#f6f8f2;border-radius:12px}.drum{display:grid;grid-template-columns:62px repeat(16,1fr);gap:6px;align-items:center;margin:25px 0}.step{height:60px;background:#f0f1ed;border:1px solid #dadcd6;border-radius:8px}.step.alt{background:#e3e6df}.step.on{background:var(--lime);border-color:#84be28}.step.hit{box-shadow:inset 0 0 0 3px #181914}.num{text-align:center;font-size:.85rem;color:#6a7066}.num.beat{font-weight:bold;color:#171915}.labbox{margin-top:26px;padding:24px;background:#f7f8f4;border-radius:14px}.tempo{display:flex;gap:12px;align-items:center}input[type=range]{accent-color:#25321c;max-width:38vw}.drum b{font-size:.9rem}dialog{border:none;border-radius:18px;width:min(610px,93%);max-height:86vh;padding:28px;color:inherit}dialog::backdrop{background:#0f190c70}dialog h3{margin-top:18px}#toast,#storage{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:26px;background:#161714;color:white;border-radius:10px;padding:11px 18px;font-size:.93rem;width:max-content;max-width:90%;pointer-events:none}#storage{bottom:0;font-size:.8rem;padding:2px 10px}#toast:empty,[hidden]{display:none!important}#mobile{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:31% 1fr;gap:16px}.hero{min-height:265px}.art{right:-4%;width:58%}.heroText{padding:30px 4%}.hero p{font-size:.96rem}.herorow{gap:18px}.total{width:164px}article{padding:24px}.menuhead{padding:20px}summary{padding:17px 13px;gap:7px;font-size:.93rem}.day{font-size:.88rem;gap:7px;padding:10px 8px}.day small{font-size:.75rem}.days{padding:0 8px 12px}.videos{gap:9px}.video{padding:12px 10px;gap:8px}.video .tv{width:36px;height:36px}.video strong{font-size:.92rem}nav{gap:22px}.brand{font-size:1.18rem}.utils{gap:14px}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.art{right:-10%;width:62%}.hero{min-height:240px}.menuhead{display:none}#mobile{display:flex;padding:16px 20px;font-weight:700;width:100%}#mobile .ico:last-child{margin-left:auto}#mobile span{font-size:.88rem;color:var(--muted);font-weight:400}.folded details{display:none}.day{padding:12px;gap:18px;font-size:.95rem}.layout{margin-top:16px}.utils span{display:none}.step{height:46px}.drum{gap:3px}.extra{padding:22px}nav{gap:16px;font-size:.93rem}.total{width:140px}.herorow button{min-width:124px}.hero p{max-width:46%}}
+@media(max-width:680px){.wrap{width:93%}.bar{height:auto;flex-wrap:wrap;gap:0;padding:14px 3px 0}.brand{font-size:1.12rem;gap:8px}.logo,.help{width:33px;height:33px}.logo i{width:2.6px}.logo i:nth-child(3){height:21px}nav{width:100%;order:3;height:49px;justify-content:space-between;gap:6px;margin-top:5px}nav a{font-size:.9rem;gap:6px;padding:0 5px}nav svg.ico{width:17px}.utils{gap:17px}.utils span{display:inline}main{padding-top:14px}.hero{border-radius:16px;min-height:222px}.heroText{padding:23px 20px}.art{width:335px;right:-122px;top:76%;transform:translateY(-50%) rotate(-11deg)}.art svg:first-child{opacity:.35}.art svg:last-child{display:none}.art canvas{left:27%}.heroText h1{font-size:clamp(1.52rem,6.9vw,2rem);letter-spacing:-1px;margin-top:13px}.hero p{font-size:.88rem;max-width:64%;line-height:1.65}.eyebrow{font-size:.8rem;gap:9px}.eyebrow span{font-size:.69rem;padding:3px 7px}.herorow{margin-top:18px;gap:12px}.herorow button{font-size:.9rem;min-height:42px;padding:8px 12px;min-width:106px}.total{width:clamp(92px,26vw,135px);font-size:.74rem}.track{height:5px}.total>div:first-child{margin-bottom:4px}.layout{gap:12px;margin-top:12px}.panel{border-radius:15px}article,.extra{padding:20px 17px}.meta{font-size:.84rem;gap:10px}.tag{font-size:.8rem}.title{font-size:1.5rem}.videos{grid-template-columns:1fr}.block{margin-top:18px;padding-top:18px}.video{padding:12px;gap:12px}.task{gap:10px;padding:16px 0}.task p,.lead,.extra p{font-size:.95rem}.task .spread{align-items:flex-start}.task label{line-height:1.45}.task time{font-size:.77rem}.heading{font-size:1.06rem}.tip{padding:15px}.task input{margin-top:1px}.drum{grid-template-columns:repeat(16,1fr);gap:3px}.drum b{grid-column:1/-1}.step{height:43px;border-radius:4px}.drum .num{font-size:.68rem}.actions{gap:8px}.actions button,.outline,.primary{padding:9px 12px;font-size:.9rem}.labbox{padding:15px}.extra h1{font-size:1.65rem}.extra>.spread{align-items:flex-start;flex-wrap:wrap}footer{font-size:.78rem}dialog{padding:20px}.memo .spread{align-items:flex-start}.memo button{white-space:nowrap}}
+@media(max-width:405px){.art{width:284px;right:-105px;top:76%}.heroText{padding:20px 15px}.herorow{gap:9px}.total{font-size:.7rem}.hero p{max-width:67%}.art svg:first-child{display:none}}@media(max-width:350px){.art{right:-137px}nav a{font-size:.82rem}.hero p{max-width:77%}}
+@media(max-width:480px){.hero p{max-width:62%;text-wrap:balance}.art svg:first-child{display:none}.heroText h1{-webkit-text-stroke:0}.herorow{gap:10px}}@media(max-width:386px){.art{right:-120px}.heroText{padding-left:14px}.hero p{max-width:66%}.total{width:89px}.herorow button{min-width:96px;padding:8px}}@media(max-width:350px){.art{right:-147px}.total{width:82px}.hero p{max-width:76%}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#plan"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>节拍练习室</a>
+<nav><a href="#plan" data-page="plan"><b data-ico="book"></b>学习计划</a><a href="#lab" data-page="lab"><b data-ico="keys"></b>节拍练习</a><a href="#notes" data-page="notes"><b data-ico="note"></b>我的笔记</a></nav>
+<div class="utils"><button id="download" title="下载离线版" aria-label="下载离线版"><b data-ico="download"></b><span>离线版</span></button><button class="help" data-help aria-label="学习指南" title="学习指南"><b data-ico="headphones"></b></button></div>
+</div></header>
+<main class="wrap">
+<section id="plan">
+<div class="hero">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 620 310" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#182900"/></pattern>
+<linearGradient id="metal"><stop stop-color="#0b0b0a"/><stop offset=".14" stop-color="#838580"/><stop offset=".24" stop-color="#fff"/><stop offset=".37" stop-color="#dadbd3"/><stop offset=".62" stop-color="#8b8b83"/><stop offset=".71" stop-color="#3f403e"/><stop offset="1" stop-color="#10100f"/></linearGradient>
+<linearGradient id="case"><stop stop-color="#191a19"/><stop offset=".38" stop-color="#52524f"/><stop offset=".42" stop-color="#303131"/><stop offset="1" stop-color="#070807"/></linearGradient>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="texture"><ellipse cx="345" cy="254" rx="342" ry="345" fill="url(#fade)"/></mask>
+<path id="star" d="M0 -22Q2 -2 20 0Q2 2 0 22Q-2 2 -20 0Q-2 -2 0 -22"/>
+</defs>
+<path fill="url(#dots)" mask="url(#texture)" d="M0 0h620v310H0z"/>
+<g id="waves" fill="none" stroke="#181e12" stroke-width="1.2"></g>
+<use href="#star" transform="translate(108 68) rotate(10) scale(1.06)"/><use href="#star" transform="translate(137 43) scale(.44)"/>
+<use href="#star" transform="translate(56 248) rotate(-8) scale(.55)"/>
+<use href="#star" transform="translate(567 242) rotate(8) scale(.94)"/>
+<use href="#star" transform="translate(590 209) rotate(8) scale(.46)"/>
+</svg>
+<canvas id="record" width="1080" height="1080"></canvas>
+<svg viewBox="0 0 620 310" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(588 -19) rotate(24)" style="filter:drop-shadow(7px 6px 4px #0007)">
+<rect x="-14" y="-8" width="28" height="67" rx="4" fill="url(#case)"/>
+<rect x="-10" y="36" width="20" height="154" rx="4" fill="url(#metal)" stroke="#161616"/>
+<path d="M-14 32h28v20h-28z" fill="url(#metal)" stroke="#181816"/>
+<path d="M-11 54h22M-11 58h22M-11 178h22M-11 182h22" stroke="#141414" stroke-width="2"/>
+<rect x="-14" y="183" width="28" height="28" fill="url(#case)" rx="3"/>
+<g transform="translate(0 198) rotate(20)">
+<rect x="-12" y="52" width="24" height="34" rx="3" fill="#090908"/>
+<path d="M-15 0h30l5 62h-40z" fill="url(#case)" stroke="#050504" stroke-width="2"/>
+<path d="M-11 4h22l3 53h-28z" fill="#1b1b1a"/>
+<path d="M-7 12h14m-14 6h14m-14 6h14" stroke="#51514f" stroke-width="2"/>
+<path d="M-18 62h36l-5 18h-26z" fill="#d5ff64"/>
+<circle cy="45" r="5" fill="url(#metal)"/><path d="M-3 45h6" stroke="#191919" stroke-width="2"/>
+<path d="M17 45h31" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><path d="M17 43h31" stroke="#838581" stroke-width="1.5"/>
+</g></g></svg>
+</div>
+<div class="heroText">
+<div class="eyebrow"><span><b data-ico="wave"></b> FL STUDIO</span><em></em> 零基础课程</div>
+<h1>30 天编曲入门计划</h1>
+<p>从第一个鼓点开始，完成你的第一首原创 Demo。</p>
+<div class="herorow"><button id="start" class="primary"></button><div class="total"><div><strong id="rate"></strong><span id="percent"></span></div><div class="track"><i id="progress"></i></div></div></div>
+</div></div>
+<div class="layout" id="study"><aside class="panel" id="menu"></aside><article class="panel" id="lesson"></article></div>
+</section>
+<section id="lab" class="panel extra" hidden></section>
+<section id="notes" class="panel extra" hidden></section>
+<footer><span>节拍练习室 · BEAT 30</span><button data-help>使用说明与进度备份</button></footer>
+</main>
+<dialog id="dialog"><div class="spread"><h2>学习指南</h2><button class="icon" id="close" aria-label="关闭"><b data-ico="x"></b></button></div>
+<h3>每天怎么学？</h3><p>用电脑操作 FL Studio 桌面版，手机也能查步骤。每天实操约 45–60 分钟，视频选看，不计入时长。点击任务旁的方框打勾，完成三项就记为一天。快捷键按 Windows 标注，也可点顶部同名面板按钮。</p>
+<h3>试用版怎么接着做？</h3><p>试用版可保存 FLP、导出音频，但关闭后无法重开 FLP。每次退出前截图并导出 WAV。短练习次日照图重做。长工程把鼓、和弦、贝斯、旋律分别独听，从同一位置导出等长 WAV。次日新建同速度工程，把 WAV 从文件夹拖进播放列表，在不同行左对齐。要改音符时只需重画对应声部。</p>
+<p><a href="https://www.image-line.com/fl-studio/download" target="_blank" rel="noopener">软件下载与试用说明</a>　<a href="https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/basics_shortcuts.htm" target="_blank" rel="noopener">快捷键手册</a>　<a href="https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/fformats_save_export.htm" target="_blank" rel="noopener">音频导出手册</a></p>
+<h3>进度保存在当前浏览器</h3><p>无需登录。换设备、切换在线与离线版或清理浏览器前请先备份。恢复会替换本机的进度、笔记和节拍。离线版请下载到电脑并用浏览器打开，外部视频与软件仍需联网。</p>
+<div class="actions"><button class="primary" id="backup">导出学习记录</button><button class="outline" id="restore">恢复备份</button><input type="file" accept=".json" hidden id="file"></div></dialog>
+<div id="toast" role="status"></div><div id="storage" hidden>浏览器未允许保存，请在关闭前导出学习记录。</div>
+<noscript>请允许浏览器运行 JavaScript 以查看课程并记录进度。</noscript>
+<script>const modules=['软件入门与节奏','乐理与旋律创作','从循环到完整编曲','混音与作品发布'];
+const sources={a:'BV14fNAeZEDx',b:'BV17x4y1E7JN',c:'BV1Lg41137Cc',d:'BV1d441187Kq',e:'av94038149',f:'BV1b7411W7Sf',g:'BV1aXCAYjEtG',h:'BV1Rp4y1Z7c1',i:'BV1RbRtBBE7x',j:'BV1Rt411L7bC'};
+const lessons=[
+['初识 FL Studio','认识软件界面，完成音频设置，亲手做出第一个循环鼓点。','a2 MIDI 与音频初始设置','b3 通道机架',
+'10 安装并打开软件|从本页「官网下载」获取电脑端 FL Studio，按安装向导保留默认组件。接上耳机，先调低音量。打开 File → New from template，选带 Kick、Clap、Hat 的 Basic 模板。',
+'10 检查音频输出|按 F10，在 Audio 中选择播放设备。Windows 可先选 FL Studio ASIO，Mac 选择正在用的音频输出。在左侧 Browser → Packs → Drums 中点一个 Kick（底鼓）试听。',
+'25 做出第一拍|按 F6 打开通道机架，在 Kick 行从左数第 1、5、9、13 格各点一下。切到顶部 PAT 模式，按空格播放，再按一次暂停。依次试试 F5 播放列表、F7 钢琴卷帘和 F9 混音器。',
+'能听到均匀的四声“咚”，关掉窗口后能用 F6 找回鼓点。','找不到底鼓？把 Packs 里的 Kick 样本拖到机架空白处。没声音时先检查 PAT 是否亮起、音频设备是否选对。'],
+['数拍子与调速度','理解 BPM、拍和小节，学会踩着节拍器数完 8 小节。','c13 节奏与节拍','f4 节拍器与速度调节',
+'10 跟着节拍器数|在顶部速度数字上右键，选 Type in value 输入 120。打开节拍器，播放昨天的四下底鼓。BPM 是每分钟的拍数，120 BPM 就是每秒两拍。',
+'15 比较三种速度|保持默认 4/4 拍，循环数“一二三四”，每轮是一小节。分别试 90、120、140 BPM，用手指跟着打拍，再回到 120。',
+'20 让身体记住一小节|每轮第一拍拍手，其余三拍点头。关掉节拍器，只听底鼓数八轮，再打开节拍器检查有没有抢拍。记录这三种速度带给你的感觉。',
+'120 BPM 下，数 8 个四拍约需 16 秒，能听出每轮的开头。','数乱时先降到 80 BPM。默认 16 格组成一小节，每四格是一拍。'],
+['写一组 House 鼓点','用底鼓、拍手和踩镲搭出一小节舞曲节奏。','a7 步进音序器的循环设置','c14 小节相关知识',
+'10 先听三个声音|在「节拍练习」载入 House，分别关掉三行的音符听变化。Kick 是低沉的咚，Clap 是拍手，Hat 是细碎的金属声。',
+'20 照着格子写一遍|回到 FL 的 F6。速度设为 120，Kick 点 1、5、9、13，Clap 点 5、13，Hat 点 3、7、11、15。左键添加，右键擦除。',
+'15 用耳朵检查反拍|按空格播放 PAT，嘴里数“一和二和三和四和”。让 Hat 落在“和”上。把它挪到正拍对比，再换回喜欢的版本。',
+'不看提示也能重新写出三行鼓，并说出拍手落在第 2、4 拍。','如果听起来像同时敲下，检查 Hat 有没有跟 Kick 放在同一格。'],
+['给鼓点换一套音色','学会在浏览器里找采样，听出音色与节奏的区别。','b5 浏览器面板','b6 采样器',
+'10 建一个试听标准|写好昨天的三行鼓。打开左侧 Browser，展开 Packs → Drums，轮流点三种 Kicks。选一个干脆的和一个尾音较长的。',
+'20 不动节奏换声音|把新样本直接拖到旧 Kick 的通道名称上，保留原有步进。调通道音量让两次听感接近，比较哪一个更能听清踩镲。',
+'15 整理鼓组|给 Clap、Hat 也各试两种。右键通道名，用 Rename / color 重命名并配色。把最终三种样本的文件名记在当天笔记里。',
+'留下一套搭配好的鼓组，能解释为什么换掉其中一个声音。','拖到机架空白处会新增通道。要替换声音，把样本拖到已有的通道名上。'],
+['让节奏有轻重','调整力度，写出一个和主节奏不同的结尾。','a5 图形编辑器','b4 钢琴窗',
+'10 写出均匀的踩镲|先保留底鼓和拍手。Hat 行从第 1 格开始隔一格点一次，共 8 下。听两轮，注意它机械重复的感觉。',
+'20 调节音符力度|选中 Hat，打开机架右上角 Graph editor，选择 Velocity。把第 3、7、11、15 格的柱子拉低约三分之一，比较前后重音。',
+'15 做一处鼓花|在顶部 Pattern 选择器的菜单里用 Clone 克隆当前样式，命名为 Fill。只在副本第 15、16 格加两下轻拍手，试着删掉最后一声底鼓。',
+'得到 Main 和 Fill 两个样式，前者稳定，后者能提示下一段。','力度变化听不清时用默认鼓采样器，并把强弱差距暂时拉大。'],
+['把鼓点排成 8 小节','区分 PAT 与 SONG，把短样式组合成一段音乐。','b2 Playlist 播放列表','a14 移动吸附',
+'10 准备两个样式|打开或重建 Main 和 Fill。PAT 播放当前样式，SONG 播放时间线上的编排。按 F5，将磁铁吸附设为 Bar（小节）。',
+'20 排好时间线|选 Main，用铅笔工具在播放列表第 1 到第 7 小节的开头各放一块。换 Fill，放在第 8 小节。片段右端应该刚好到刻度 9。',
+'15 改一处听区别|切换到 SONG，从开头播放。把第 4 小节也换成 Fill，比较两个版本，再决定保留哪一个。右键删除放错的块。',
+'能听到 8 小节的完整节奏，最后一小节有变化。','如果一直重复同一小节，确认在 SONG 模式，右键单击时间尺清除不需要的循环选区。'],
+['第一次导出作品','完成一段 16 小节的鼓组小样，保存可随时播放的音频。','f3 导出 MP3 和 WAVE 文件','e4 预置与工程的保存',
+'10 设计一个开头|把三行鼓的样式克隆为 Intro，只留 Kick。先排 4 小节 Intro，再排 3 小节 Main、1 小节 Fill，组成前半段。',
+'20 加入后半段|接上 7 小节 Main 和 1 小节 Fill。切 SONG，从头听一遍。用 File → Save as 保存 D07.flp，并截图记录机架。',
+'15 导出并复听|用 File → Export → WAV file，选 Full song，点击 Start。关闭软件前用系统播放器打开 D07.wav，检查开头和最后的加花。',
+'得到约 32 秒的 WAV，能在 FL Studio 外播放。','试用版也能导出音频，但不能重开 FLP。把每个样式截屏，记下速度、音色和拍点。'],
+['在钢琴卷帘里找音','认识音名和八度，在钢琴窗里写下第一句音符。','c4 音组、音名与唱名','b4 钢琴窗',
+'10 找到一台钢琴|在机架底部按 +，选 FL Keys。选中该通道按 F7，点左侧琴键试听。两个相邻黑键左边的白键是 C。',
+'20 画一条上行音阶|磁铁设为 Beat。用铅笔从 C5 开始每拍画一个音，依次写 C、D、E、F、G、A、B、上方 C6。拖音符右端调长度，右键可删。',
+'15 听出高低|分别听 C5 和 C6，它们相隔一个八度。把后四个音改成 G、E、D、C，再听这句结尾是否更安定。',
+'能在两小节里画出 8 个等长音符，找到相邻两个 C。','若电脑打字键盘没有发声，直接鼠标点钢琴窗左侧琴键即可。'],
+['用五个音写短句','只用白键写一段两小节旋律，给音符之间留一点空白。','c9 音符、休止符与时值','g 从零创作旋律',
+'10 限定五个音|选 FL Keys，速度设为 120。只用 C5、D5、E5、G5、A5，先把每个音都听一次，再哼四拍。',
+'20 画出问句和答句|第一小节每拍依次放 C、E、G、休止。第二小节放 A、G、E、C。休止就是空出那一拍，前一个音不要拖过来。',
+'15 改变节奏|把第二小节最后的 C 提前半拍，用 1/2 beat 吸附。再试试把它延长至小节末。导出你更愿意跟唱的一版。',
+'留下一个能跟着哼的两小节动机，至少有一拍留白。','音符太多时删掉一半，只保留每小节开头和结尾，再逐个补回。'],
+['搭出第一个三和弦','把三个不同高度的音叠起来，听出大三和弦与小三和弦的色彩。','c11 三和弦','c5 半音与全音',
+'10 让三个音一起响|在钢琴窗第一小节开头，同时画 C5、E5、G5，三个音各拉满四拍。这就是 C 大三和弦。',
+'20 只改动一个音|在第二小节写 C5、D#5、G5。中间的黑键也叫 E♭，比 E 低一个半音。交替听这两个和弦，记下情绪变化。',
+'15 再试两个白键和弦|在第三小节叠 F4、A4、C5，在第四小节叠 A4、C5、E5。把每组三个音先逐个听，再一起听。',
+'写出 C、Cm、F、Am 四个和弦，能指出 C 和 Cm 差在哪个音。','如果听成三个先后响的音，放大网格，把它们的左边缘对齐。'],
+['写一组和弦进行','让四个和弦按小节轮换，铺好整首作品的和声。','f13 快速编写和弦','j 制作 EDM 的乐理知识',
+'10 认识根音|新建 Chords 样式，选 FL Keys。每小节放一个根音 C5、G4、A4、F4，各占四拍。这四个音决定了接下来的和弦顺序。',
+'25 补齐和弦|每个根音上方再加两个音。四组分别为 C5 E5 G5、G4 B4 D5、A4 C5 E5、F4 A4 C5。按 PAT 循环听 C–G–Am–F。',
+'10 试一次转位|在第二组把最低的 G4 移到 G5，其他音不动。这叫转位。来回听，挑一种接到 Am 时更自然的弹法，记下排列。',
+'得到可重复的 4 小节和弦，能说出每个和弦的根音。','检查同一小节内三个音是否一起结束。相邻和弦无意中叠在一起会显得混乱。'],
+['加入有律动的贝斯','用低音重复和弦根音，给每一下底鼓留出位置。','h 贝斯线的编写与示范','e21 FL Studio 自带乐器',
+'10 选一个简单低音|添加 3x Osc，把第 2、3 振荡器混合量降为零，第一个选择正弦波。先小音量试听 C3，太低就升一个八度。',
+'20 跟着和弦走|新建 Bass 样式，依次写 C3、G2、A2、F2，每小节先放一整音。把 Chords 和 Bass 在播放列表的不同轨道从同一位置开始播放。',
+'15 给底鼓让位|吸附设 1/2 beat，把每小节长音改为四个短音，都从每拍后半拍开始，各长半拍。在另一轨放四小节底鼓，比较前后。',
+'得到 4 小节反拍贝斯，低音随和弦变化，底鼓仍然清楚。','手机听不见低音时，先用耳机或临时换成锯齿波检查音高，不要猛推音量。'],
+['让主旋律唱起来','把两小节动机发展成一段有呼吸感的主旋律。','g 从零创作旋律','f17 钢琴窗操作技巧',
+'10 找到落脚点|新建 Lead 样式，给第二个 FL Keys 或 FLEX 选明亮的短音。按 C–G–Am–F，每小节第一拍分别放 E5、D5、C5、A4。',
+'20 把落点连成句子|先在第 1 小节第 2、3 拍加入 G5、E5，第 4 拍留空。用相同节奏回答第 2 小节。后两小节试着自己哼，再画出听到的音。',
+'15 做减法|把和弦与主旋律一起播放，删去最拥挤的两个音。把最后一个音延长，试着闭眼跟唱。再把旋律单独导出一份。',
+'有一段四小节旋律，能脱离伴奏哼出前两小节。','和弦一响就觉得刺耳时，先把每小节重拍上的音换成当天和弦里的一个音。'],
+['合成第一个 8 小节循环','让鼓、和弦、低音、旋律一起工作，形成一段可以反复听的音乐。','a18 播放列表内样式设置','e14 样式拼接',
+'15 对齐四个声部|速度统一为 120。鼓排 8 个一小节块，Chords、Bass、Lead 分别排两个四小节块。都从刻度 1 开始，到刻度 9 截止。',
+'25 给重复加个变化|前四小节先静音旋律块，用播放列表工具栏的静音工具点它。第 5 小节引入旋律，最后一小节将 Main 换成 Fill。听三遍。',
+'20 输出可复用声部|导出 D14.wav。再分别单独播放每一轨，从相同起点导出同长度 WAV，命名为 Drums、Chords、Bass、Lead。保留开头的空拍。',
+'整段约 16 秒，另有四个能从头对齐的音频文件。','导出循环时选中时间尺第 1 至 9 刻度，选 Full song 和 Cut remainder，避免尾音延长循环。'],
+['听懂一首歌的段落','选一首喜欢的舞曲，标出它如何从开头走到高潮。','i 歌曲的基本格式','a27 播放列表的时间标记',
+'10 第一遍只听|挑一首鼓点清楚的舞曲。先不看屏幕，听到某个乐器进入或退出时，在纸上画一道线。记录最想重听的瞬间。',
+'20 第二遍数小节|从第一个稳定重拍数“一二三四”。每 8 小节记一下时间，写下鼓、贝斯和主旋律哪些在响。按听感标出引子、铺垫、高潮、尾声。',
+'15 画自己的结构|在 120 BPM 空工程里用播放列表菜单的 Time markers 添加标记。放在 1、9、17、25、41、49 小节，依次记为开头、主题、铺垫、高潮、尾声、结束。',
+'笔记里有一张参考曲时间表，另有自己的 48 小节安排。','参考曲不一定每 8 小节变化。记录真正听到的位置，练习曲再按给出的结构做。'],
+['把循环铺成 48 小节','先完成一首约 96 秒的歌曲骨架，听见段落间的对比。','a13 播放列表概览','e15 音频的使用',
+'15 装入四个声部|打开原工程，或把第 14 天的四个 WAV 分别拖到播放列表四行起点。速度核对为 120，用 Bar 吸附。每组 8 小节，重复 6 组。',
+'25 用静音安排段落|1–8 只留鼓和和弦，9–16 加入贝斯，17–24 先去掉鼓和低音只留和弦与旋律，25–40 四轨全开，41–48 退回鼓和和弦。',
+'20 离开屏幕试听|从开头播放，用秒数记下无聊或太突然的位置。选一处先改，导出 D16 结构草稿，保留第二个问题明天处理。',
+'能从头播到尾，听到至少三种不同的乐器组合。','复制时把四行一起框选，按住 Shift 拖动副本，确认片段没有叠在原位。'],
+['设计前奏与尾奏','让听众听清第一拍，也让结尾有一个明确的落点。','a15 播放列表剪辑工具','a22 淡入淡出曲线',
+'10 只听首尾|导入 D16 或打开工程，分别试听前后 8 小节。把开头第 1 拍和结尾最后一声记下来，想想适合在哪儿接下一首歌。',
+'20 做四加四的前奏|用切片工具在第 5 小节切开前奏的和弦块，前四小节只保留鼓，第 5 小节才让和弦进来。试用一小段淡入柔化入口。',
+'15 处理尾音|尾奏前四小节让和弦退出，后四小节逐步减少鼓。音频片段可拖右上淡出手柄，样式可直接减少最后的音。导出首尾两段。',
+'前四小节便于数拍，结尾没有突然截断或多余空白。','只剩立体声草稿时，单独重做开头和结尾各 8 小节，剪掉旧首尾后再拼接。'],
+['用自动化制造起伏','画出一条让声音由暗到亮的曲线，为高潮蓄力。','a20 自动化剪辑','a21 自动化包络线设置',
+'15 先听滤波|选中和弦通道，按 F9 选空混音轨并按 Ctrl+L 连接。空效果槽选 Fruity Filter，先降低共振，手动调整 Cutoff，听高频被削弱再恢复。',
+'20 画出 8 小节变化|先在播放列表时间尺选 17 到 25 刻度。右键 Cutoff → Create automation clip。左端从较暗位置起步，右端逐步抬高至明亮。',
+'10 检查曲线两端|从第 16 小节开始听到第 26 小节，确认段落外的音色没有意外变暗。必要时在片段外加控制点恢复正常值。',
+'能听到铺垫逐渐打开，第 25 小节没有音色跳变。','用音频练习时，把和弦 WAV 的通道送到独立混音轨。不要直接在 Master 上加滤波器。'],
+['做一次有期待感的过门','用拍手加密、短暂停顿和落点连接两个段落。','f16 快速切分音符','d4 钢琴卷帘窗口',
+'10 定位高潮前两小节|取 23–24 小节单独练习。新建 Build 样式，给 Clap 打开钢琴窗。在同一音高上，第 1 小节每拍放一声。',
+'20 把拍手逐渐加密|第 2 小节前两拍每半拍一声，第 3 拍每四分之一拍一声。最后一拍留空。打开下方 Velocity，让后半段略微变强。',
+'15 对比两种落点|第 25 小节第一拍让底鼓回来。试一次最后一拍照常响，再试一次完全空出这一拍。把更有冲击力的版本导出。',
+'闭眼也能预感到重拍即将回来，高潮第一拍干净。','过门太吵时先去掉一半拍手。只用四小节的小工程也能完成这项练习。'],
+['让第二遍高潮有新意','保留主旋律的辨识度，在后 8 小节加入一处可听见的变化。','a19 通道内拆分样式','f15 两种琶音写法',
+'10 选定改动范围|只改第 33–40 小节。样式片段点左上菜单 → Make unique，让副本独立。先听第 25–32 小节，记住原旋律。',
+'25 把和弦拆开|复制钢琴音色，新建 Arp。把 C、E、G、E 写成四个连续八分音符，重复一次填满一小节。其余三小节按 G、Am、F 的和弦音替换。',
+'10 让新声部退后|琶音只放在后半段，音量从零逐渐推到刚能听见。试听有无琶音两个版本，如果挡住主旋律就只保留句尾。',
+'两段高潮仍像同一首歌，但能指出后半段新增了哪种声音。','只有 WAV 时可在已有音频上新加 Arp 样式，原文件无需修改。'],
+['整理一版完整 Demo','把结构、过门和变化放到一起，完整导出第一版编曲。','a16 编排设置','e5 样式与播放列表',
+'15 整理工程|按鼓、低音、和弦、旋律、效果给播放列表轨道命名和上色。试用版可把 D14 的四轨重新排成六组，叠入本周导出的过门。',
+'25 连听两遍|第一遍不暂停，只写下最分心的三个时间点。第二遍逐个解决，如第 17 小节低音没退出、第 25 小节底鼓来晚、结尾有空块。',
+'20 留下可以比较的版本|导出 Demo_v1.wav，再输出各声部的等长 WAV，起止范围统一为第 1 至 49 刻度。把原文件放在 v1 文件夹，保留修改余地。',
+'约 96 秒的完整草稿，另有能同时从第一拍播放的各轨音频。','每次导出单轨前先独听检查，导完记得取消独听。若时间紧，先保住完整草稿。'],
+['把声音送进混音器','学会独立控制每个声部，理解通道、播放列表与混音轨的区别。','b7 混音台','f5 静音与匹配调音台通道',
+'10 看懂信号路径|机架存放声音，播放列表决定何时响，混音器决定声音怎样输出。按 F9，观察 Master 的音量表，再试着独听底鼓。',
+'20 分配独立轨道|在 F6 选中一个通道，F9 选择空的 Insert 1，按 Ctrl+L。依次把其余通道送到不同 Insert。音频块也可以双击后用 TRACK 指定混音轨编号。',
+'15 检查并命名|右键每条混音轨重命名，依次静音，确认只少一个声部。截图记录路由。把所有独听、静音恢复后再导出。',
+'鼓、贝斯、和弦和旋律都有自己的推子，Master 能听见整首歌。','播放列表第几行与混音器编号不一定相同。推子没有反应时检查通道的 TRACK 编号。'],
+['先用音量做好平衡','只用推子安排前后层次，让小音量播放时也听得见主角。','b10 介绍混音','d6 调音台界面',
+'10 选一个最满的片段|循环高潮，记住当前推子位置。让 Master 保留默认位置，把各声部推子降下，电脑音量保持舒适。',
+'25 建立平衡|先推鼓到适中，再推贝斯直到两者都能分辨。加入主旋律，最后缓慢加入和弦。让主旋律容易跟唱，和弦刚好能托住它。',
+'10 全曲巡检|播放最响的一段，确认主输出峰值低于 0 dBFS，留几分贝余量。再调低耳机音量听前奏和高潮。保存推子截图与平衡版音频。',
+'小音量下能哼出旋律，底鼓清楚，主输出没有过载。','整体太响时一起下调各声部。比较修改前后时尽量保持听感音量相同。'],
+['用 EQ 清理浑浊','让和弦少占一点低频空间，辨认均衡器带来的变化。','e25 水果的 EQ 效果器','f7 如何给音轨加效果器',
+'10 找出冲突|循环鼓、贝斯与和弦。暂时静音和弦，如果底鼓突然清楚了，就先处理和弦轨。没有问题也可以做实验后恢复。',
+'20 试一次低切|在和弦混音轨的空槽选择 Fruity Parametric EQ 2。右键第 1 个点，Type 选 High pass。从低频慢慢向右移动，听到和弦变薄就往回退。',
+'15 用旁路验证|点击效果槽旁的启用灯，反复比较开关效果。只在全曲更清晰、和弦仍有厚度时保留。记下频率和听感。',
+'能解释高通会减弱低频，并根据前后对比决定保留或撤销。','别把同一条低切曲线套在所有声部。只有整曲时用独立钢琴练习，避免把整个低音切掉。'],
+['给旋律加一点空间','比较混响和延迟，用停顿来判断效果是否过多。','b11 空间类效果器','e28 延迟效果器',
+'10 做一句带停顿的旋律|用短钢琴音写三拍，最后一拍空着。送入独立混音轨，先听完全不加效果的声音。',
+'20 对比两种尾音|加入 Fruity Reeverb 2，保留 Dry，从很小的 Wet 开始，听房间感。旁路它，再加 Fruity Delay 3，调低反馈与湿声，听离散的重复声。',
+'15 回到整首作品|挑喜欢的一种，先把效果调到明显，再减到刚能听见。检查下一句开始时，上一句尾音是否仍遮住旋律。导出干、湿两版。',
+'能分辨连续的空间尾音和一声声回声，旋律仍然清楚。','若回声越来越响，立即停止播放并降低 Feedback。听不清主音就先降低 Wet。'],
+['听懂压缩的作用','用一强一弱的声音观察压缩器怎样控制突出的峰值。','b12 动态效果器','e26 限制与压缩效果器',
+'10 准备对照|用鼓或钢琴写四拍，第一下力度明显更大。送入单独混音轨，先听强弱差别，记录未处理的最大峰值。',
+'20 调一次压缩|加入 Fruity Compressor。Ratio 先设 2:1，Attack 约 10 ms，Release 约 100 ms。慢慢降低 Threshold，听强音怎样被压下。以上只是对比起点。',
+'15 比较相同响度|用 Gain 补一点音量，切换启用灯。听鼓头是否还利落，强弱是否更舒服。若失去律动就提高阈值，或直接撤掉效果。',
+'能说出阈值决定何时开始压缩，判断这条轨有没有必要用它。','没有听出差别可以临时把比例加大、阈值降低来练耳，然后回到轻微设置。'],
+['给底鼓和低音让位','用音量包络模拟侧链的起伏，比较长低音与反拍低音。','a20 自动化剪辑','e31 侧链压缩效果演示',
+'10 造出一次重叠|写一小节四拍底鼓，低音 C3 持续整小节。单独听低音，再加入鼓。和第 12 天的短低音比较。',
+'25 手动画出闪避|在低音轨最后加 Fruity Balance，右键 Volume 创建自动化。先记住原始高度，每拍开头略降，半拍内回到原始高度。画四次，别超过原音量。',
+'10 听节奏是否更稳|切换效果启用灯，听低音是否给鼓腾出了空间。再试直接缩短低音。手动画线是固定节奏，视频中的侧链压缩则由另一个声音触发。',
+'有两个可对比的小样，能选出适合自己作品的低音处理办法。','如果本来就用了反拍短音，可能无需额外处理。保留简单清楚的版本即可。'],
+['换一副耳朵检查','用耳机和手机各听一遍，从听众角度找出最值得改的地方。','b10 介绍混音','f3 导出试听文件',
+'10 输出试听版|用 SONG 从头导出 Mix_v2.mp3，完整播放一次。用接近的听感音量对比第 21 天的 v1，先不改任何东西。',
+'20 做双设备检查|耳机听低音是否拖尾，手机外放听主旋律与拍手是否清楚。没有第二台设备就换成电脑扬声器。写下三个时间点及对应问题。',
+'15 一次只修一项|按重要性选两项，先调音量或减少冲突音符。每改一处就从前四小节开始听。另存 v3，保留 v2 以便撤回。',
+'有一份带时间点的复听记录，能说出改动后哪处更清晰。','小扬声器低频有限。手机听不到很低的声音时，不要直接把整条贝斯推到最大。'],
+['完成最终导出','整理首尾，输出一份无损留档和一份便于分享的音频。','f3 导出 MP3 和 WAVE 文件','e4 预置与工程的保存',
+'15 终检一次|关掉节拍器，解除误开的独听。清除时间尺选区，确认使用 SONG，检查最后一块之后有没有误放的片段。完整播放时看主输出有无过载。',
+'20 导出两个格式|File → Export 选 WAV，Mode 选 Full song，留档可用 24-bit，Tail 选 Leave remainder 保留尾音。再导出 MP3，选 320 kbps。给两个文件用相同曲名。',
+'10 在播放器检查|在 FL 外打开两份文件，听第一拍、高潮与最后五秒。确认只有期望的尾音，没有多余静音，并把工程与声部备份到同名文件夹。',
+'得到完整的曲名.wav 和曲名.mp3，两份都能从头播放到尾。','若只有几秒，检查是否选成了 Pattern 或只框选了一小段。试用版请在关闭前完成两次导出。'],
+['发布你的第一首作品','为作品命名，邀请一次具体反馈，选出下个月最想提高的能力。','e1 快速写作与音频导入导出','i 歌曲的基本格式',
+'15 给作品写一张说明卡|取一个曲名，记录 BPM、时长、情绪和最得意的 8 小节。整理自己使用的录音与素材来源。只练习也可以把成品存在自己的作品集。',
+'25 做一次小型试听|先自己盲听第 7 天和第 29 天的作品。愿意分享时，把 MP3 给一位朋友听，请对方回答“哪一秒最想重听？哪里开始走神？”公开上传前确认素材可用于发布。',
+'20 为下一首歌留任务|把反馈按时间写进笔记，只挑一个问题。想练制作就再做一首不同速度的歌，想试 DJ 就给自己的两段鼓点各留 8 小节前奏，练习数拍衔接。导出学习记录。',
+'一首能播放的完整作品、一条带时间点的反馈，以及下月的第一项练习。','不必等到公开发布才算完成。没有听众时，隔一天再听，自己写下具体的一处优点和一处想改的地方。']
+];
+
+function drawVinyl(){
+const el=document.querySelector('#record'),ctx=el.getContext('2d'),r=540,pi=Math.PI;
+let seed=1456;
+function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const im=ctx.createImageData(1080,1080),dat=im.data,grooves=Array.from({length:541},()=>rand()*10);
+for(let y=-r;y<r;y++)for(let x=-r;x<r;x++){
+ const d=Math.sqrt(x*x+y*y);
+ if(d>r)continue;
+ const k=4*((y+r)*1080+x+r),a=Math.atan2(y,x);
+ const g=Math.cos(2*a+1.65)*.5+.5,h=1-g;
+ const shine=59*g**7+21*g**36+24*h**7+13*h**30+7*Math.cos(5*a-1);
+ const edge=d>532?10+16*Math.cos((d-532)*.81):0;
+ const band=d<212||d>525||[268,329,414,479].some(t=>Math.abs(t-d)<4);
+ const v=(band?10+shine*.42:16+shine+grooves[Math.floor(d)]+(7+shine*.15)*Math.sin(d*1.55)+4*Math.sin(d*3.1))+(rand()-.5)*12+edge;
+ dat[k]=v*.955;dat[k+1]=v*.965;dat[k+2]=v;dat[k+3]=255
+}
+ctx.putImageData(im,0,0);
+ctx.translate(r,r);ctx.rotate(-.25);
+function disc(size,color,border,width=1){
+ ctx.beginPath();ctx.arc(0,0,size,0,2*pi);ctx.fillStyle=color;ctx.fill();if(border){ctx.lineWidth=width;ctx.strokeStyle=border;ctx.stroke()}
+}
+disc(197,'#0b0c0a','#666');disc(189,'#c2fc58','#080907',4);disc(179,'transparent','#171913',2);disc(143,'transparent','#171913',2);
+ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#11130e';
+const line='BEAT STUDIO   ★   FL STUDIO   ★   BEAT STUDIO   ★   FL STUDIO   ★   ';
+ctx.font='bold 17px Arial';
+Array.from(line).forEach((c,i)=>{ctx.save();ctx.rotate(2*pi*i/line.length);ctx.fillText(c,0,-161);ctx.restore()});
+ctx.font='italic 1000 64px Arial Black,Arial';ctx.fillText('BEAT',0,-63);
+ctx.font='bold 18px monospace';ctx.fillText('SIDE A',-81,0);ctx.fillText('33 RPM',81,0);
+ctx.save();ctx.translate(0,78);for(let i=0;i<16;i++){ctx.rotate(pi/8);ctx.fillRect(-5,-50,10,44)}ctx.restore();
+disc(16,'#171916','#92978c',3);disc(9,'#a4a9a2','#000',1);disc(6,'#383b37','#fff',1);
+const paths=[];
+for(let i=0;i<13;i++){
+ let path='';
+ for(let x=4;x<238;x+=2){let v=(x+16)/254;let y=161+(55+3*i)*Math.sin(v*8.7-i*.133-.4)*Math.pow(Math.sin(pi*v),1.7)+(i-6)*2.1*Math.min(1,(x-4)/40);y=161+(y-161)*Math.min(1,(x-4)/26);path+=(path?'L':'M')+x+' '+y.toFixed(1)}
+ paths.push('<path d="'+path+'"/>')
+}
+document.querySelector('#waves').innerHTML=paths.join('')
+}
+drawVinyl();
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const paths={
+book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+note:'M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M10 11l9-9 3 3-9 9-4 1z',
+keys:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M7 4v9h2V4M8 13v7M15 4v9h2V4M16 13v7',
+wave:'M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6',
+headphones:'M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z',
+download:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+down:'m6 9 6 6 6-6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',x:'M6 6l12 12M18 6 6 18',
+clock:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 6.5V12l3 2',
+play:'M6 4Q6 2.7 7.4 3.5l13 7.6q1.3.9 0 1.8l-13 7.6Q6 21.3 6 20z',
+list:'M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12',
+tasks:'M9 5H5a2 2 0 0 0-2 2v12q0 2 2 2h14q2 0 2-2V7q0-2-2-2h-4M9 3h6v4H9zM8 14l3 3 5-6',
+check:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M7.5 12l3 3 6-6',
+video:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M10 9l5 3-5 3z',
+tv:'M5 7h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3v-8q0-3 3-3M7 3l4 4m6-4-4 4M8 12v3m8-3v3',
+external:'M14 4h6v6M20 4 10 14M9 5H5q-1 0-1 1v13q0 1 1 1h13q1 0 1-1v-4',
+};
+const icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(k==='tv'?2.3:1.9)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+$$('[data-ico]').forEach(x=>x.innerHTML=icon(x.dataset.ico));
+const pad=n=>String(n).padStart(2,'0'),group=n=>Math.min(3,Math.floor(n/7)),key='beat30.v1';
+const house=['1000100010001000','0000100000001000','0010001000100010'];
+const init=()=>({version:1,day:0,checks:Array(30).fill(0),notes:Array(30).fill(''),bpm:120,grid:[...house]});
+function valid(x){return x&&x.version===1&&Number.isInteger(x.day)&&x.day>=0&&x.day<30&&Array.isArray(x.checks)&&x.checks.length===30&&x.checks.every(v=>Number.isInteger(v)&&v>=0&&v<=7)&&Array.isArray(x.notes)&&x.notes.length===30&&x.notes.every(v=>typeof v==='string'&&v.length<=8000)&&Number.isInteger(x.bpm)&&x.bpm>=60&&x.bpm<=180&&Array.isArray(x.grid)&&x.grid.length===3&&x.grid.every(v=>typeof v==='string'&&/^[01]{16}$/.test(v))}
+let s=init(),toastT;
+try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))s=saved}catch{$('#storage').hidden=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('#storage').hidden=true;return true}catch{$('#storage').hidden=false;return false}}
+function say(t){clearTimeout(toastT);$('#toast').textContent=t;toastT=setTimeout(()=>$('#toast').textContent='',2600)}
+function saveFile(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function backup(){saveFile(JSON.stringify(s),'Beat30-学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json')}
+$('#backup').onclick=backup;
+$('#restore').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{if(file.size>2000000)throw Error();const data=JSON.parse(await file.text());if(!valid(data))throw Error();
+ if(confirm('将用备份替换此浏览器的进度、笔记和鼓点。确定恢复吗？')){s=data;save();$('#dialog').close();render();say('已恢复学习记录')}}catch{alert('无法读取该文件，请选择本站导出的 JSON 备份。')}
+};
+$('#close').onclick=()=>$('#dialog').close();
+$('#download').onclick=async()=>{
+ if(location.protocol==='file:'){say('这份网页已经是离线版，可直接保留文件。');return}
+ try{const r=await fetch(location.pathname.endsWith('/')?'index.html':location.pathname);if(!r.ok)throw Error();const html=await r.text();if(!html.includes('const lessons='))throw Error();saveFile(html,'节拍练习室-30天编曲.html','text/html;charset=utf-8');say('已生成离线版，进度可在学习指南中单独备份')}catch{say('下载失败，请检查网络后再试')}
+};
+function progress(){
+ const n=s.checks.filter(v=>v===7).length,p=Math.round(n/30*100);
+ $('#rate').textContent='已完成 '+n+' / 30 天';$('#percent').textContent=p+'%';$('#progress').style.width=p+'%';
+ $('#start').innerHTML=icon('play')+(n===30?'回顾课程':s.day||s.checks.some(Boolean)||s.notes.some(Boolean)?'继续学习':'开始学习');
+ const done=s.checks[s.day]===7;
+ $('#count').textContent=s.checks[s.day].toString(2).split('1').length-1+' / 3';
+ $('#finish').textContent=done?(s.day===29?'查看学习记录':'学习下一天'):'完成今日学习';
+ $$('.day').forEach(b=>{b.setAttribute('aria-label',b.textContent+(s.checks[b.dataset.day]===7?'，已完成':''));b.lastElementChild.innerHTML=s.checks[b.dataset.day]===7?icon('check'):+b.dataset.day===s.day?icon('wave'):'<i class="dot"></i>'});
+}
+function menu(){
+ const n=s.day;
+ $('#menu').className='panel folded';
+ $('#menu').innerHTML='<div class="menuhead spread"><h2>'+icon('list')+'课程目录</h2><span>共 30 天</span></div><button id="mobile" aria-expanded="false">'+icon('list')+'课程目录 <span>阶段 '+(group(n)+1)+' · Day '+pad(n+1)+'</span>'+icon('down')+'</button>'+modules.map((m,i)=>'<details '+(i===group(n)?'open':'')+'><summary><span class="week">阶段 '+(i+1)+'</span>'+m+icon('down')+'</summary><div class="days">'+lessons.map((l,j)=>group(j)!==i?'':'<button data-day="'+j+'" class="day '+(n===j?'active':'')+'" '+(n===j?'aria-current="step"':'')+'><small>Day '+pad(j+1)+'</small><span>'+l[0]+'</span><span class="status" aria-hidden="true"></span></button>').join('')+'</div></details>').join('');
+ $('#mobile').onclick=e=>e.currentTarget.setAttribute('aria-expanded',!$('#menu').classList.toggle('folded'));
+}
+function video(v){
+ const [id,...title]=v.split(' '),p=id.slice(1);
+ return '<a class="video" href="https://www.bilibili.com/video/'+sources[id[0]]+'/'+(p?'?p='+p:'')+'" target="_blank" rel="noopener noreferrer"><span class="tv">'+icon('tv')+'</span><span><strong>'+title.join(' ')+'</strong><small>哔哩哔哩 · '+(p?'第 '+p+' 集':'单集教程')+'</small></span>'+icon('external')+'</a>'
+}
+function lesson(){
+ const n=s.day,l=lessons[n],steps=l.slice(4,7),mins=steps.reduce((a,b)=>a+parseInt(b),0);
+ menu();
+ $('#lesson').innerHTML=`
+ <div class="spread"><div class="meta"><span class="tag">DAY ${pad(n+1)}</span><span class="row">${icon('clock')} 约 ${mins} 分钟</span></div>
+ <div class="row"><button class="icon" title="上一天" aria-label="上一天" data-day="${n-1}" ${n?'':'disabled'}>${icon('prev')}</button><button class="icon" title="下一天" aria-label="下一天" data-day="${n+1}" ${n===29?'disabled':''}>${icon('next')}</button></div></div>
+ <h2 class="title">${l[0]}</h2><p class="lead">${l[1]}</p>
+ <div class="block"><div class="spread"><h3 class="heading">${icon('video')} B 站配套教程</h3><span>选看 · 不计入练习时长</span></div><div class="videos">${video(l[2])+video(l[3])}</div></div>
+ <div class="block"><div class="spread"><h3 class="heading">${icon('tasks')} 今日练习</h3><span id="count"></span></div>
+ ${steps.map((t,i)=>{const [head,desc]=t.split('|');return `<div class="task"><input id="t${i}" type="checkbox" ${s.checks[n]&(1<<i)?'checked':''}><div><div class="spread"><label for="t${i}">${head.slice(3)}</label><time>${parseInt(head)} 分钟</time></div><p>${desc}</p>${!n&&!i?'<div class="links"><a target="_blank" rel="noopener" href="https://www.image-line.com/fl-studio/download">官网下载 FL Studio</a><button data-help>试用版续练指南</button></div>':i===1&&n<7?'<div class="links"><a href="#lab">打开节拍练习</a></div>':''}</div></div>`}).join('')}</div>
+ <div class="tip"><strong class="row">${icon('check')} 今日验收</strong><p>${l[7]}</p><span class="small">${l[8]}</span></div>
+ <div class="notearea"><div class="spread"><label class="heading" for="note">${icon('note')}练习笔记</label><span class="small" id="saved">本机自动保存</span></div><textarea maxlength="8000" id="note" placeholder="记下今天的发现、音色名称或想再试一次的地方…"></textarea></div>
+ <div class="spread"><button data-help class="small">学习指南</button><button class="primary" id="finish"></button></div>`;
+ $('#note').value=s.notes[n];$('#note').oninput=e=>{s.notes[n]=e.target.value;$('#saved').textContent=save()?'已保存在本机':'未保存，请备份'};
+ $$('.task input').forEach((a,i)=>a.onchange=()=>{s.checks[n]^=1<<i;save();progress();if(s.checks[n]===7)say('已完成第 '+(n+1)+' 天的练习')});
+ $('#finish').onclick=()=>{if(s.checks[n]===7){if(n===29)location.hash='notes';else jump(n+1);return}
+ s.checks[n]=7;$$('.task input').forEach(a=>a.checked=true);save();progress();say('已记录第 '+(n+1)+' 天，点击勾选框可撤销')};
+ progress()
+}
+function jump(n){s.day=n;save();if(location.hash&&location.hash!=='#plan')location.hash='plan';else{lesson();focusDay()}}
+function focusDay(){$('#study').scrollIntoView({block:'start'})}
+$('#start').onclick=()=>{if(s.checks[s.day]===7&&s.checks.some(v=>v!==7))jump(s.checks.findIndex(v=>v!==7));else focusDay()};
+function notes(){
+ $('#notes').innerHTML='<div class="spread"><h1>我的笔记</h1><button class="outline" id="export">'+icon('download')+'导出学习记录</button></div><p>已完成 '+s.checks.filter(x=>x===7).length+' 天，写下 '+s.notes.filter(x=>x.trim()).length+' 篇笔记。进度和笔记保存在这台设备的浏览器中。</p><div class="actions"><button class="primary" data-day="'+s.day+'">回到第 '+(s.day+1)+' 天</button><button class="link" data-help>如何恢复备份？</button></div>';
+ $('#export').onclick=backup;
+ let count=0;s.notes.forEach((v,i)=>{if(!v.trim()&&!s.checks[i])return;count++;const item=document.createElement('div');item.className='memo';item.innerHTML='<div class="spread"><h3>Day '+pad(i+1)+'　'+lessons[i][0]+'</h3><button class="link" data-day="'+i+'">查看当天</button></div><small>'+(s.checks[i]===7?'已完成':'练习中')+'</small><p></p>';item.querySelector('p').textContent=v||'尚未记录笔记';$('#notes').append(item)});
+ if(!count)$('#notes').insertAdjacentHTML('beforeend','<div class="empty"><h3>在第一课记下你的鼓点</h3><p>每节课下方都可以写笔记。勾选练习或写下第一句话后，当天的记录会出现在这里。</p></div>')
+}
+
+let audio,playTimer,pulse,beat=0;
+const drums=['底鼓','拍手','踩镲'];
+function audioReady(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio){say('浏览器不支持音频合成，请换新版浏览器。');return false}
+ if(!audio)audio=new Audio();
+ if(audio.state==='suspended')audio.resume();return true
+}
+function sound(i,t){
+ const ctx=audio,g=ctx.createGain();let src;
+ if(i===0){
+ src=ctx.createOscillator();src.frequency.setValueAtTime(146,t);src.frequency.exponentialRampToValueAtTime(48,t+.065);g.gain.setValueAtTime(.46,t);g.gain.exponentialRampToValueAtTime(.0001,t+.27);src.connect(g)
+ }else{
+ const len=i===1?.17:.06,buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*len),ctx.sampleRate),arr=buf.getChannelData(0);
+ for(let k=0;k<arr.length;k++)arr[k]=(Math.random()*2-1)*(i===1&&k<.035*ctx.sampleRate?Math.sin(k/ctx.sampleRate*275)**2:1);
+ src=ctx.createBufferSource();src.buffer=buf;const filter=ctx.createBiquadFilter();filter.type=i===1?'bandpass':'highpass';filter.frequency.value=i===1?1400:7200;src.connect(filter);filter.connect(g);g.gain.setValueAtTime(i===1?.37:.16,t);g.gain.exponentialRampToValueAtTime(.0001,t+len)
+ }
+ g.connect(ctx.destination);src.start(t);src.stop(t+.28)
+}
+function stop(){
+ clearInterval(playTimer);cancelAnimationFrame(pulse);playTimer=null;beat=0;
+ if($('#play'))$('#play').innerHTML=icon('play')+'播放';$$('.hit').forEach(e=>e.classList.remove('hit'))
+}
+function play(){
+ if(playTimer){stop();return}
+ if(!audioReady())return;
+ $('#play').textContent='停止';
+ let when=audio.currentTime+.04,queue=[];
+ const schedule=()=>{if(when<audio.currentTime-.06)when=audio.currentTime+.02;while(when<audio.currentTime+.09){
+ s.grid.forEach((line,i)=>{if(line[beat]==='1')sound(i,when)});
+ queue.push([when,beat]);beat=(beat+1)%16;when+=15/s.bpm
+ }};
+ const animate=()=>{while(queue.length&&queue[0][0]<=audio.currentTime){const j=queue.shift()[1];$$('.step').forEach(e=>e.classList.toggle('hit',+e.dataset.col===j))}pulse=requestAnimationFrame(animate)};
+ schedule();playTimer=setInterval(schedule,24);animate()
+}
+function grid(){
+ $('.drum').innerHTML='<b></b>'+Array.from({length:16},(_,i)=>'<span class="num '+(i%4?'':'beat')+'">'+(i+1)+'</span>').join('')+s.grid.map((r,i)=>'<b>'+drums[i]+'</b>'+Array.from(r,(v,j)=>'<button aria-label="'+drums[i]+' 第 '+(j+1)+' 格" aria-pressed="'+(v==='1')+'" class="step '+(Math.floor(j/4)%2?'alt ':'')+(v==='1'?'on':'')+'" data-row="'+i+'" data-col="'+j+'"></button>').join('')).join('');
+ $$('.step').forEach(e=>e.onclick=()=>{const i=+e.dataset.row,j=+e.dataset.col,v=e.classList.toggle('on');e.setAttribute('aria-pressed',v);s.grid[i]=s.grid[i].slice(0,j)+(v?'1':'0')+s.grid[i].slice(j+1);if(v&&!playTimer&&audioReady())sound(i,audio.currentTime);save()})
+}
+function lab(){
+ $('#lab').innerHTML=`<div class="spread"><h1>节拍练习</h1><button class="outline" data-day="${s.day}">回到第 ${s.day+1} 天</button></div><p>点亮格子写鼓点，再按播放。每 4 格是一拍，16 格循环一个小节。建议先调低耳机音量。</p>
+ <div class="actions"><button class="primary" id="play">${icon('play')}播放</button><label class="tempo"><strong id="bpm">${s.bpm} BPM</strong><input type="range" min="60" max="180" value="${s.bpm}" aria-label="每分钟拍数"></label></div>
+ <div class="drum"></div><div class="actions"><button class="outline" id="house">载入 House</button><button class="outline" id="half">半拍律动</button><button class="outline" id="clear">清空鼓点</button><button class="outline" disabled id="undo">撤销替换</button></div>
+ <div class="labbox"><h3>试试第 3 天的反拍练习</h3><p>底鼓放在 1、5、9、13 格，拍手放在 5、13 格，踩镲放在 3、7、11、15 格。跟着数“一和二和三和四和”。把踩镲移到和底鼓相同的位置，听听律动有什么变化。</p><button class="link" data-day="2">查看第 3 天课程</button></div>`;
+ grid();let last;
+ $('#play').onclick=play;$('.tempo input').oninput=e=>{s.bpm=+e.target.value;$('#bpm').textContent=s.bpm+' BPM';save()};
+ function replace(rows){last=s.grid;s.grid=[...rows];grid();save();$('#undo').disabled=false}
+ $('#house').onclick=()=>replace(house);$('#half').onclick=()=>replace(['1000001000100000','0000000010000000','1010101010101010']);$('#clear').onclick=()=>replace(Array(3).fill('0000000000000000'));$('#undo').onclick=()=>{s.grid=last;grid();save();$('#undo').disabled=true}
+}
+function render(){
+ stop();const page=['lab','notes'].includes(location.hash.slice(1))?location.hash.slice(1):'plan';
+ $$('nav a').forEach(a=>{const active=a.dataset.page===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');$('#'+a.dataset.page).hidden=!active});
+ if(page==='plan')lesson();else if(page==='notes')notes();else lab();
+ window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d&&!d.disabled){jump(+d.dataset.day);return}if(e.target.closest('[data-help]'))$('#dialog').showModal()});
+window.addEventListener('hashchange',()=>{render();if(location.hash==='#plan')focusDay()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
+
+
+</script></body></html>
